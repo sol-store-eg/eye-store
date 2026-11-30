@@ -39,9 +39,13 @@ section{padding:68px 7%}
 .category h3{font-size:15px;letter-spacing:1.5px;direction:ltr}
 .category span{display:block;color:var(--gold);font-size:9px;letter-spacing:1.5px;margin-top:9px;direction:ltr}
 .products-section{background:#131313}
-.toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-10px 0 28px}
-.filter{border:1px solid var(--line);background:transparent;color:#c9c4ba;padding:7px 14px;font-size:11px}
-.filter.active,.filter:hover{border-color:var(--gold);color:var(--gold)}
+.product-strip-wrap{margin:-8px 0 30px;position:relative}
+.product-strip{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:5px 2px 12px;direction:rtl}
+.product-strip::-webkit-scrollbar{display:none}
+.filter{flex:0 0 auto;min-width:82px;min-height:76px;border:1px solid #34312b;background:linear-gradient(145deg,#202020,#151515);color:#c9c4ba;padding:10px 13px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.2s}
+.filter-icon{font-size:21px;line-height:1;color:#b7a17a}
+.filter.active,.filter:hover{border-color:var(--gold);color:var(--gold);background:linear-gradient(145deg,#30291d,#191714);box-shadow:inset 0 0 0 1px rgba(197,166,108,.12)}
+.filter.active .filter-icon{color:#e0c58e}
 .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .product-card{background:#191919;border:1px solid #302d28;min-width:0;overflow:hidden}
 .product-photo{height:230px;background:#222;position:relative;overflow:hidden}
@@ -125,15 +129,17 @@ footer p{color:#888;font-size:10px;letter-spacing:2px;line-height:2;direction:lt
 
 <section class="products-section" id="products">
   <div class="section-head"><h2>THE COLLECTION</h2><p>SELECT YOUR SIGNATURE STYLE</p></div>
-  <div class="toolbar" id="filters">
-    <button class="filter active" data-filter="الكل">الكل</button>
-    <button class="filter" data-filter="كاجوال">كاجوال</button>
-    <button class="filter" data-filter="رياضي">رياضي</button>
-    <button class="filter" data-filter="ساعات">ساعات</button>
-    <button class="filter" data-filter="إكسسوارات">إكسسوارات</button>
-    <button class="filter" data-filter="عطور">عطور</button>
-    <button class="filter" data-filter="أحذية">أحذية</button>
-    <button class="filter" data-filter="ملابس داخلية">ملابس داخلية</button>
+  <div class="product-strip-wrap">
+    <div class="product-strip" id="filters" aria-label="تصفية المنتجات">
+      <button class="filter active" data-filter="الكل"><span class="filter-icon">✦</span><span>الكل</span></button>
+      <button class="filter" data-filter="كاجوال"><span class="filter-icon">◈</span><span>كاجوال</span></button>
+      <button class="filter" data-filter="رياضي"><span class="filter-icon">⌁</span><span>رياضي</span></button>
+      <button class="filter" data-filter="ساعات"><span class="filter-icon">◷</span><span>ساعات</span></button>
+      <button class="filter" data-filter="إكسسوارات"><span class="filter-icon">◇</span><span>إكسسوارات</span></button>
+      <button class="filter" data-filter="عطور"><span class="filter-icon">♧</span><span>عطور</span></button>
+      <button class="filter" data-filter="أحذية"><span class="filter-icon">⌑</span><span>أحذية</span></button>
+      <button class="filter" data-filter="ملابس داخلية"><span class="filter-icon">▱</span><span>داخلي</span></button>
+    </div>
   </div>
   <div class="product-grid" id="productGrid"><div class="empty">جاري تحميل المنتجات...</div></div>
   <div class="admin-tools" id="adminTools" hidden>
@@ -266,7 +272,7 @@ function renderCart(){
 function changeQty(id,d){const x=cart.find(i=>String(i.id)===String(id));if(!x)return;x.qty+=d;if(x.qty<=0)cart=cart.filter(i=>String(i.id)!==String(id));saveCart();renderCart()}
 function checkoutWhatsApp(){
  if(!cart.length){toast("السلة فارغة");return}
- const lines=["مرحبًا، أريد طلب المنتجات التالية من متجر SOL:","",...cart.map(x=>`- ${x.name} × ${x.qty} = ${money(x.price*x.qty)}`),"",`الإجمالي: ${money(cart.reduce((n,x)=>n+x.price*x.qty,0))}`];
+ const lines=["مرحبًا، أريد طلب المنتجات التالية من متجر EYE:","",...cart.map(x=>`- ${x.name} × ${x.qty} = ${money(x.price*x.qty)}`),"",`الإجمالي: ${money(cart.reduce((n,x)=>n+x.price*x.qty,0))}`];
  const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(lines.join("\n"));
  window.open(url,"_blank"); 
 }
