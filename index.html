@@ -15,14 +15,21 @@ button,input,textarea,select{font:inherit}
 button,a{ -webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer}
-.topbar{height:76px;padding:12px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;background:#101010;position:relative;z-index:2}
-.logo{display:inline-flex;align-items:center;justify-content:center;width:116px;height:48px;color:var(--white);direction:ltr}.eye-mark{display:block;width:100%;height:100%;overflow:visible}
-.top-note{font-size:10px;letter-spacing:3px;color:var(--gold);direction:ltr}
-.hero{min-height:570px;padding:95px 7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#29251d 0%,#171717 42%,#101010 78%)}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,16,16,.9),rgba(16,16,16,.57),rgba(16,16,16,.9)),url("https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1600&q=80") center 35%/cover;opacity:.27;filter:grayscale(1)}
-.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px;margin-bottom:25px;direction:ltr}
-.hero h1{font-size:clamp(42px,8vw,88px);letter-spacing:3px;line-height:1.08;direction:ltr}
-.hero p{color:#c2bdb4;letter-spacing:5px;font-size:12px;margin-top:22px;direction:ltr}
+.topbar{height:108px;padding:12px 4%;display:flex;justify-content:flex-start;gap:28px;align-items:center;border-bottom:1px solid #292929;background:#050505;position:relative;z-index:12}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:220px;height:76px;color:var(--white);direction:ltr;flex:0 0 auto}.eye-mark{display:block;width:100%;height:100%;overflow:visible}
+.top-divider{height:58px;width:1px;background:#777;opacity:.7;flex:0 0 1px}
+.desktop-nav{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2.3vw,38px);flex:1;min-width:0;direction:ltr}
+.desktop-link{height:64px;display:flex;align-items:center;gap:13px;padding:0 4px;background:none;border:0;color:#eee;font-size:clamp(12px,1.3vw,19px);letter-spacing:1px;white-space:nowrap;position:relative}
+.desktop-link>span:first-child{font-size:27px;line-height:1;color:#eee}.desktop-link.active{color:#d8b66e}.desktop-link.active>span:first-child{color:#d8b66e}.desktop-link.active:after{content:"";position:absolute;bottom:3px;left:0;right:0;height:2px;background:#d8b66e}.desktop-link .chevron{font-size:20px;margin-left:2px}
+.hero{min-height:650px;padding:60px 5%;display:flex;justify-content:center;align-items:center;text-align:center;position:relative;isolation:isolate;overflow:hidden;background:#080808}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.42) 34%,rgba(0,0,0,.88) 100%),url("https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=2000&q=90") left 34%/cover no-repeat;filter:grayscale(1);opacity:.94}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.25),transparent 35%,rgba(0,0,0,.1))}
+.hero-content{width:min(760px,65%);margin-left:20%;direction:ltr}
+.hero-eye{width:min(620px,100%);height:auto;max-height:250px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.7));margin-bottom:16px}
+.hero h1{font-size:clamp(23px,3vw,42px);font-weight:400;letter-spacing:9px;line-height:1.3;direction:ltr;color:#f4f1e9}
+.hero-gold-rule{width:260px;height:2px;background:linear-gradient(90deg,transparent,#c79b45,#f1d99e,#c79b45,transparent);margin:18px auto}
+.hero p{color:#c5c0b7;letter-spacing:5px;font-size:clamp(10px,1.3vw,17px);margin-top:0;direction:ltr}.hero p i{color:#c79b45;font-style:normal;padding:0 10px}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:26px;margin-top:48px;border:1px solid #d4b36e;border-radius:40px;color:#d8b66e;padding:13px 42px;font-size:17px;letter-spacing:3px;min-width:280px;direction:ltr;transition:.25s}.hero-cta span{font-size:28px;line-height:16px}.hero-cta:hover{background:#c5a66c;color:#080808}
 .gold-line{width:55px;height:2px;background:linear-gradient(90deg,#8e6d37,#f5dfaa,#a77c38);margin:27px auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);color:var(--gold);background:transparent;padding:12px 25px;font-size:11px;letter-spacing:2px;transition:.25s;direction:ltr}
 .btn:hover{background:var(--gold);color:var(--black)}
@@ -94,24 +101,35 @@ footer p{color:#888;font-size:10px;letter-spacing:2px;line-height:2;direction:lt
 .admin-tools button{padding:9px 15px}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#25221c;border:1px solid var(--gold);color:#fff;padding:10px 16px;z-index:50;display:none;font-size:12px;max-width:90%;text-align:center}
 .toast.show{display:block}
-@media(max-width:760px){.topbar{height:auto;min-height:70px;flex-direction:column;gap:5px;padding:9px}.logo{font-size:30px}.hero{min-height:470px;padding:75px 5%}.categories{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-photo{height:190px}section{padding:52px 5%}}
-@media(max-width:420px){.product-grid{grid-template-columns:1fr 1fr;gap:9px}.product-photo{height:150px}.product-info{padding:10px}.product-info h3{font-size:13px}.small-btn{font-size:10px}.category{min-height:135px}}
+@media(max-width:900px){.topbar{height:auto;min-height:78px;padding:8px 3%;gap:12px}.logo{width:130px;height:54px}.top-divider{height:42px}.desktop-nav{gap:10px}.desktop-link{font-size:10px;gap:6px;height:50px}.desktop-link>span:first-child{font-size:19px}.hero{min-height:560px}.hero-content{width:68%;margin-left:25%}.hero-eye{max-height:190px}}
+@media(max-width:650px){body{padding-bottom:78px}.topbar{min-height:66px;justify-content:center}.topbar .logo{width:142px;height:52px}.top-divider,.desktop-nav{display:none}.hero{min-height:520px;padding:50px 4%}.hero:before{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.76)),url("https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&q=85") 30% center/cover no-repeat}.hero-content{width:100%;margin:0}.hero-eye{max-height:150px;width:92%}.hero h1{font-size:clamp(20px,5vw,30px);letter-spacing:4px}.hero p{font-size:10px;letter-spacing:2px}.hero-cta{margin-top:32px;min-width:220px;padding:10px 28px;font-size:13px}.categories{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-photo{height:190px}section{padding:52px 5%}.bottom-nav{justify-content:space-around}}
+@media(max-width:420px){.product-grid{grid-template-columns:1fr 1fr;gap:9px}.product-photo{height:150px}.product-info{padding:10px}.product-info h3{font-size:13px}.small-btn{font-size:10px}.category{min-height:135px}.nav-item{font-size:9px;min-width:48px}.nav-item .ico{font-size:18px}}
 
 </style>
 </head>
 <body>
 <header class="topbar">
   <a href="#home" class="logo" aria-label="EYE"><svg class="eye-mark" viewBox="0 0 260 100" role="img" aria-label="EYE"><path d="M8 50 Q130 -8 252 50 Q130 108 8 50Z" fill="none" stroke="currentColor" stroke-width="3"/><text x="130" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-size="62" font-weight="900" letter-spacing="2" fill="currentColor">EYE</text><circle cx="130" cy="50" r="7" fill="#c5a66c"/></svg></a>
-  <div class="top-note">BEYOND THE ORDINARY</div>
+  <span class="top-divider"></span>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a class="desktop-link active" href="#home"><span>◆</span> HOME</a>
+    <a class="desktop-link" href="#categories"><span>▦</span> CATEGORIES <span class="chevron">⌄</span></a>
+    <button class="desktop-link" onclick="openCart()"><span>♧</span> CART</button>
+    <button class="desktop-link" onclick="openLogin()"><span>⛨</span> ADMIN</button>
+    <button class="desktop-link" onclick="openProductForm()"><span>⊞</span> ADD PRODUCT</button>
+    <button class="desktop-link" onclick="adminLogout()"><span>⇥</span> LOGOUT</button>
+  </nav>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div class="eyebrow">THE ART OF STYLE</div>
-  <h1>BEYOND THE<br>ORDINARY.</h1>
-  <div class="gold-line"></div>
-  <p>DEFINED BY DETAILS.</p>
-  <a class="btn" href="#categories" style="margin-top:28px">EXPLORE COLLECTION</a>
+  <div class="hero-content">
+    <svg class="hero-eye" viewBox="0 0 620 250" role="img" aria-label="EYE"><path d="M10 125 Q310 -10 610 125 Q310 260 10 125Z" fill="none" stroke="#f4f1e9" stroke-width="5"/><path d="M42 125 Q310 20 578 125 Q310 230 42 125Z" fill="rgba(0,0,0,.30)" stroke="#c8b17d" stroke-width="1.5"/><text x="310" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="150" font-weight="900" letter-spacing="-5" fill="#f7f5ef">EYE</text><circle cx="310" cy="125" r="56" fill="none" stroke="#c79b45" stroke-width="3" opacity=".9"/><circle cx="310" cy="125" r="43" fill="none" stroke="#e7c77f" stroke-width="1" opacity=".6"/></svg>
+    <h1>BEYOND THE ORDINARY.</h1>
+    <div class="hero-gold-rule"></div>
+    <p>MEN'S FASHION <i>•</i> STYLE <i>•</i> IDENTITY</p>
+    <a class="hero-cta" href="#categories">SHOP NOW <span>›</span></a>
+  </div>
 </section>
 
 <section id="categories">
@@ -159,13 +177,13 @@ footer p{color:#888;font-size:10px;letter-spacing:2px;line-height:2;direction:lt
   <p>THE ART OF STYLE</p><p>BEYOND THE ORDINARY.</p><p>© 2026 EYE. ALL RIGHTS RESERVED.</p>
 </footer>
 
-<nav class="bottom-nav" aria-label="التنقل الرئيسي">
-  <a class="nav-item active" href="#home"><span class="ico">⌂</span><span>الرئيسية</span></a>
-  <a class="nav-item" href="#categories"><span class="ico">▦</span><span>الأقسام</span></a>
-  <button class="nav-item" onclick="openCart()"><span class="ico">🛒</span><span>السلة <b id="cartCount">0</b></span></button>
-  <button class="nav-item" id="adminNav" onclick="openLogin()"><span class="ico">♙</span><span>دخول الإدارة</span></button>
-  <button class="nav-item hidden" id="addNav" onclick="openProductForm()"><span class="ico">＋</span><span>إضافة منتج</span></button>
-  <button class="nav-item hidden" id="logoutNav" onclick="adminLogout()"><span class="ico">↪</span><span>خروج</span></button>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a class="nav-item active" href="#home"><span class="ico">◆</span><span>Home</span></a>
+  <a class="nav-item" href="#categories"><span class="ico">▦</span><span>Categories</span></a>
+  <button class="nav-item" onclick="openCart()"><span class="ico">♧</span><span>Cart <b id="cartCount">0</b></span></button>
+  <button class="nav-item" id="adminNav" onclick="openLogin()"><span class="ico">⛨</span><span>Admin</span></button>
+  <button class="nav-item" id="addNav" onclick="openProductForm()"><span class="ico">⊞</span><span>Add Product</span></button>
+  <button class="nav-item" id="logoutNav" onclick="adminLogout()"><span class="ico">⇥</span><span>Logout</span></button>
 </nav>
 
 <div class="modal-backdrop" id="loginModal">
