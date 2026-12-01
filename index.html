@@ -109,6 +109,30 @@ footer p{font-size:11px;letter-spacing:2px;margin:6px}
 @media(max-width:650px){.products-section{padding:34px 12px}.section-head h2{font-size:22px;letter-spacing:2px}.section-head p{font-size:10px;letter-spacing:2px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:170px}.product-info{padding:10px}.product-info h3{font-size:14px}.price{font-size:15px}.filter{min-width:75px;padding:8px 12px;font-size:12px}.bottom-nav{height:78px;padding:2px 1%}.nav-item{height:65px;font-size:10px}.nav-item .ico{font-size:21px}.modal{padding:15px}}
 @media(max-width:380px){.product-photo{height:145px}.nav-item{font-size:9px}}
 
+/* Final CSS conflict repair: modal/toast state classes and missing component rows */
+.modal-backdrop.show{display:flex!important}
+.modal-backdrop{display:none;opacity:0;visibility:hidden;transition:opacity .18s ease}
+.modal-backdrop.show{opacity:1;visibility:visible}
+.modal-backdrop.open{display:flex;opacity:1;visibility:visible}
+.toast.show{display:block!important}
+.product-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.product-actions .small-btn{flex:1 1 auto;min-width:0}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #333;padding:12px 0;color:#f5f5f2}
+.cart-row small{display:block;color:#bdbdbd;margin-top:5px}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:34px;height:34px;border-radius:7px;background:#202020;border:1px solid #555;color:#fff;font-size:20px}
+.gallery-thumb{position:relative;width:82px;height:82px}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid #444}
+.gallery-thumb button{position:absolute;top:2px;right:2px;width:23px;height:23px;border-radius:50%;background:#111;color:#fff;border:1px solid #777}
+.admin-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:20px}
+.modal form{display:block}
+.modal button:disabled{opacity:.55;cursor:wait}
+.sol-view{color:#f5f5f2!important}
+.sol-view .product-card,.sol-view .product-info{color:#f5f5f2}
+.sol-view .product-card h3,.sol-view .product-card p{color:#fff}
+.sol-view .empty{width:100%}
+@media(max-width:650px){.product-actions{gap:6px}.product-actions .small-btn{font-size:11px;padding:9px 7px}.cart-row{flex-wrap:wrap}.modal-backdrop{align-items:flex-start;padding:12px}.modal{margin:auto}}
+
 </style>
 </head>
 <body>
