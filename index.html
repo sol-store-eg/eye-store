@@ -349,6 +349,7 @@ function setAdmin(v){
  document.getElementById("adminTools").hidden=!v;
  document.getElementById("adminNav").classList.toggle("hidden",v);
  document.getElementById("addNav").classList.toggle("hidden",!v);
+ document.getElementById("topAddProduct").classList.toggle("hidden",!v);
  document.getElementById("logoutNav").classList.toggle("hidden",!v);
  renderProducts();
 }
