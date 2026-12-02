@@ -151,6 +151,14 @@ footer p{font-size:11px;letter-spacing:2px;margin:6px}
 .hero-slide-dots{position:absolute;bottom:12px;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:9px}
 .hero-slide-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#aaa;opacity:.65}
 .hero-slide-dots button.active{background:#d5b16c;opacity:1;transform:scale(1.2)}
+
+/* Final logo consistency: one fixed header mark, matching mark inside hero slides */
+.eye-reference-hero .hero-slide{position:absolute;inset:0;overflow:hidden}
+.eye-reference-hero .hero-slide:before{content:"";position:absolute;left:39.5%;top:12.5%;width:42%;height:40%;background:#050505;z-index:1}
+.eye-reference-hero .hero-slide:after{content:"";position:absolute;left:40.5%;top:13%;width:40%;height:39%;z-index:2;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 250'%3E%3Cpath d='M10 125 Q310 -10 610 125 Q310 260 10 125Z' fill='none' stroke='%23f7f5ef' stroke-width='5'/%3E%3Ctext x='310' y='166' text-anchor='middle' font-family='Arial,sans-serif' font-size='150' font-weight='900' letter-spacing='-5' fill='%23f7f5ef'%3EEYE%3C/text%3E%3Ccircle cx='310' cy='125' r='48' fill='none' stroke='%23c5a66c' stroke-width='5'/%3E%3C/svg%3E")}
+.hero-slide-dots{display:none!important}
+@media(max-width:650px){.eye-reference-hero .hero-slide:before{left:39.5%;top:12.5%;width:42%;height:40%}.eye-reference-hero .hero-slide:after{left:40.5%;top:13%;width:40%;height:39%}}
+
 @media(max-width:900px){.eye-reference-header{height:86px;padding:8px 2%;gap:14px}.header-eye-logo{width:155px;height:65px}.reference-links{gap:4px}.reference-link{font-size:17px;padding:10px 6px;gap:7px}.reference-link span{font-size:13px}.bottom-nav{height:84px}}
 @media(max-width:650px){.eye-reference-header{height:auto;min-height:70px;padding:7px 8px;gap:8px;justify-content:space-between}.header-eye-logo{width:115px;height:50px}.header-sep{display:none}.reference-links{justify-content:space-around;gap:2px;flex:1}.reference-link{font-size:17px;padding:8px 4px;gap:4px}.reference-link span{font-size:0}.reference-link b{font-size:9px;min-width:16px;height:16px}.eye-reference-hero{aspect-ratio:1536/652}.eye-reference-hero .hero-slide{background-size:100% 132.52%}.eye-reference-hero .reference-shop-hotspot{left:50%;top:73%;width:22%;height:12%}.bottom-nav{height:78px}}
 </style>
