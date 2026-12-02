@@ -166,6 +166,21 @@ footer p{font-size:11px;letter-spacing:2px;margin:6px}
 @media(max-width:900px){.eye-reference-header{height:86px;padding:8px 2%;gap:14px}.header-eye-logo{width:155px;height:65px}.reference-links{gap:4px}.reference-link{font-size:17px;padding:10px 6px;gap:7px}.reference-link span{font-size:13px}.eye-reference-hero{height:auto;min-height:55vw;background-size:auto 100%;background-position:center 52%}.bottom-nav{height:84px}}
 @media(max-width:650px){.eye-reference-header{height:auto;min-height:70px;padding:7px 8px;gap:8px;justify-content:space-between}.header-eye-logo{width:115px;height:50px}.header-sep{display:none}.reference-links{justify-content:flex-end;gap:2px;flex:1}.reference-link{font-size:15px;padding:8px 4px;gap:4px}.reference-link span{font-size:0}.reference-link b{font-size:9px;min-width:16px;height:16px}.eye-reference-hero{min-height:57vw;height:57vw;max-height:none;background-size:auto 100%;background-position:center 52%}.eye-reference-hero .reference-shop-hotspot{left:50%;top:73%;width:22%;height:12%}.bottom-nav{height:78px}}
 
+/* EYE: one fixed header mark + independent rotating hero artwork */
+.header-eye-logo{width:160px;height:66px}
+.eye-reference-hero{position:relative;display:block;aspect-ratio:1536/652;height:auto;min-height:0;max-height:none;padding:0;background:#050505;overflow:hidden}
+.eye-reference-hero:before,.eye-reference-hero:after{display:none!important;content:none!important}
+.eye-reference-hero .hero-slide{position:absolute;inset:0;background-image:url("file_00000000c7ec821093668ab39d1546be.png");background-size:100% 132%;background-position:center center;background-repeat:no-repeat;opacity:1;transition:opacity .7s ease}
+.eye-reference-hero .reference-shop-hotspot{position:absolute;left:50.5%;top:73%;width:18%;height:11%;border-radius:45px;z-index:3}
+.hero-slide-dots{position:absolute;z-index:4;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
+.hero-slide-dots button{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:#aaa;opacity:.65}
+.hero-slide-dots button.active{background:#d5b16c;opacity:1}
+#heroSlidesPreview{margin-top:12px}
+#heroSlidesPreview .gallery-thumb{width:120px;height:75px}
+#heroSlidesPreview img{object-fit:cover}
+@media(max-width:900px){.header-eye-logo{width:130px;height:56px}.eye-reference-hero{aspect-ratio:1536/652}}
+@media(max-width:650px){.header-eye-logo{width:105px;height:46px}.eye-reference-hero{aspect-ratio:1536/652}.eye-reference-hero .reference-shop-hotspot{left:50%;top:73%;width:22%;height:12%}}
+
 </style>
 </head>
 <body>
@@ -184,7 +199,9 @@ footer p{font-size:11px;letter-spacing:2px;margin:6px}
 
 <main>
 <section class="hero eye-reference-hero" id="home" aria-label="EYE fashion banner">
+  <div class="hero-slide" id="heroSlide" role="img" aria-label="EYE men's fashion collection"></div>
   <a class="reference-shop-hotspot" href="#categories" aria-label="Shop now"></a>
+  <div class="hero-slide-dots" id="heroSlideDots"></div>
 </section>
 
 <section id="categories" class="category-showcase" aria-label="Shop by category">
@@ -216,6 +233,7 @@ footer p{font-size:11px;letter-spacing:2px;margin:6px}
   <div class="product-grid" id="productGrid"><div class="empty">جاري تحميل المنتجات...</div></div>
   <div class="admin-tools" id="adminTools" hidden>
     <button class="btn" onclick="openProductForm()">＋ إضافة منتج</button>
+    <button class="btn" onclick="openHeroManager()">إدارة صور الواجهة</button>
     <button class="btn" onclick="adminLogout()">تسجيل خروج الإدارة</button>
   </div>
 </section>
@@ -227,7 +245,7 @@ footer p{font-size:11px;letter-spacing:2px;margin:6px}
 </main>
 
 <footer id="contact">
-  <div class="logo"><svg class="eye-mark" viewBox="0 0 260 100" role="img" aria-label="EYE"><path d="M8 50 Q130 -8 252 50 Q130 108 8 50Z" fill="none" stroke="currentColor" stroke-width="3"/><text x="130" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-size="62" font-weight="900" letter-spacing="2" fill="currentColor">EYE</text><circle cx="130" cy="50" r="7" fill="#c5a66c"/></svg></div>
+  
   <p>THE ART OF STYLE</p><p>BEYOND THE ORDINARY.</p><p>© 2026 EYE. ALL RIGHTS RESERVED.</p>
 </footer>
 
@@ -269,6 +287,15 @@ footer p{font-size:11px;letter-spacing:2px;margin:6px}
  </div>
 </div>
 
+<div class="modal-backdrop" id="heroManagerModal">
+ <div class="modal">
+  <div class="modal-head"><h3>إدارة صور الواجهة الرئيسية</h3><button class="close" onclick="closeModal('heroManagerModal')">×</button></div>
+  <p class="notice">أضف صور بانر كاملة من معرض الهاتف. كل صورة شريحة مستقلة، واللوجو الصغير بالأعلى يظل ثابتًا.</p>
+  <div class="field"><label>اختيار صور الواجهة (حتى 8 صور)</label><input id="heroImagesInput" type="file" accept="image/*" multiple><span class="hint">يفضل مقاس عريض 1536 × 650 تقريبًا. لا ترفع لقطة شاشة تشمل شريط المتصفح.</span></div>
+  <div id="heroSlidesPreview" class="gallery-preview"></div>
+  <div class="form-actions"><button class="btn" type="button" onclick="saveHeroSlides()">حفظ صور الواجهة</button><button class="btn" type="button" onclick="closeModal('heroManagerModal')">إغلاق</button></div>
+ </div>
+</div>
 <div class="modal-backdrop" id="cartModal">
  <div class="modal">
   <div class="modal-head"><h3>سلة التسوق</h3><button class="close" onclick="closeModal('cartModal')">×</button></div>
@@ -461,6 +488,51 @@ function openProductDetails(id){
  document.body.appendChild(view);
 }
 
+
+
+// Hero slideshow: independent banner images; the small header logo never moves.
+const HERO_DEFAULT_IMAGE="file_00000000c7ec821093668ab39d1546be.png";
+let heroSlides=JSON.parse(localStorage.getItem("eye_hero_slides")||"null")||[HERO_DEFAULT_IMAGE];
+let heroSlideIndex=0, pendingHeroFiles=[];
+function renderHeroSlide(){
+ const el=document.getElementById("heroSlide"),dots=document.getElementById("heroSlideDots");
+ if(!el||!heroSlides.length)return;
+ heroSlideIndex=(heroSlideIndex+heroSlides.length)%heroSlides.length;
+ el.style.backgroundImage='url("'+String(heroSlides[heroSlideIndex]).replace(/["\\]/g,"")+'")';
+ if(dots)dots.innerHTML=heroSlides.map((_,i)=>'<button type="button" class="'+(i===heroSlideIndex?'active':'')+'" aria-label="Slide '+(i+1)+'" onclick="goHeroSlide('+i+')"></button>').join("");
+}
+function goHeroSlide(i){heroSlideIndex=i;renderHeroSlide()}
+function openHeroManager(){
+ if(!isAdmin){toast("سجل دخول الإدارة أولًا");return}
+ pendingHeroFiles=[];document.getElementById("heroImagesInput").value="";renderHeroManagerPreview();showModal("heroManagerModal");
+}
+function renderHeroManagerPreview(){
+ const el=document.getElementById("heroSlidesPreview");if(!el)return;
+ el.innerHTML=heroSlides.map((url,i)=>'<div class="gallery-thumb"><img src="'+safe(url)+'" alt="بانر '+(i+1)+'"><button type="button" onclick="removeHeroSlide('+i+')">×</button></div>').join("")+
+ pendingHeroFiles.map((file,i)=>'<div class="gallery-thumb"><img src="'+URL.createObjectURL(file)+'" alt="صورة جديدة"><button type="button" onclick="removePendingHero('+i+')">×</button></div>').join("");
+}
+function removeHeroSlide(i){heroSlides.splice(i,1);if(!heroSlides.length)heroSlides=[HERO_DEFAULT_IMAGE];localStorage.setItem("eye_hero_slides",JSON.stringify(heroSlides));heroSlideIndex=0;renderHeroSlide();renderHeroManagerPreview()}
+function removePendingHero(i){pendingHeroFiles.splice(i,1);renderHeroManagerPreview()}
+document.getElementById("heroImagesInput").addEventListener("change",e=>{
+ const files=Array.from(e.target.files||[]);const room=Math.max(0,8-heroSlides.length-pendingHeroFiles.length);
+ if(files.length>room)toast("الحد الأقصى 8 صور للواجهة");
+ pendingHeroFiles.push(...files.slice(0,room));e.target.value="";renderHeroManagerPreview();
+});
+async function saveHeroSlides(){
+ if(!isAdmin||!db){toast("سجل دخول الإدارة أولًا");return}
+ if(!pendingHeroFiles.length){toast("اختار صورة جديدة أولًا");return}
+ const btn=document.querySelector("#heroManagerModal .form-actions .btn");
+ btn.disabled=true;btn.textContent="جاري رفع الصور...";
+ try{
+  const urls=await uploadProductGallery(pendingHeroFiles);
+  heroSlides=[...heroSlides.filter(x=>x!==HERO_DEFAULT_IMAGE),...urls].slice(0,8);
+  localStorage.setItem("eye_hero_slides",JSON.stringify(heroSlides));
+  pendingHeroFiles=[];heroSlideIndex=0;renderHeroSlide();renderHeroManagerPreview();toast("تم حفظ صور الواجهة على هذا الجهاز");
+ }catch(err){console.error(err);toast("تعذر رفع الصور. تحقق من صلاحيات مساحة تخزين الصور")}
+ finally{btn.disabled=false;btn.textContent="حفظ صور الواجهة"}
+}
+renderHeroSlide();
+if(heroSlides.length>1)setInterval(()=>{heroSlideIndex=(heroSlideIndex+1)%heroSlides.length;renderHeroSlide()},5000);
 
 </script>
 </body>
