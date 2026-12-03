@@ -477,8 +477,8 @@ function openCategoryView(category){
 }
 function solOptionList(value,kind){
  const raw=Array.isArray(value)?value.join(","):String(value||"");
- const parts=kind==="size"?raw.split(/[,،;؛|\\s]+/):raw.split(/[,،;؛|\\n\\r]+|\\s+\\.\\s+|[؛;|]/);
- return [...new Set(parts.map(x=>x.trim().replace(/^[.\\s]+|[.\\s]+$/g,"")).filter(Boolean))];
+ const parts=kind==="size"?raw.split(/[,\u060C;\u061B|\s]+/):raw.split(/[,\u060C;\u061B|\n\r]+|\s+\.\s+|[;|]/);
+ return [...new Set(parts.map(x=>x.trim().replace(/^[.\s]+|[.\s]+$/g,"")).filter(Boolean))];
 }
 function openProductDetails(id){
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
@@ -497,7 +497,7 @@ function openProductDetails(id){
  document.body.appendChild(view);document.body.dataset.solViewOpen="1";document.body.style.overflow="hidden";history.replaceState({productId:String(p.id)},"",location.pathname+location.search+"#product-"+encodeURIComponent(String(p.id)));try{localStorage.setItem("eye_last_product",String(p.id));}catch(e){}window.solCurrentProduct=p;window.solCurrentImages=imgs;window.solCurrentQty=1;window.solCurrentColor=colors[0]||"";window.solCurrentSize="";
 }
 function solChooseColor(i,btn){
- const p=window.solCurrentProduct;const cs=Array.isArray(p.colors)?p.colors:(p.colors||"").split(",").map(x=>x.trim()).filter(Boolean);window.solCurrentColor=cs[i]||"";
+ const p=window.solCurrentProduct;const cs=solOptionList(p.colors,"color");window.solCurrentColor=cs[i]||"";
  document.querySelectorAll(".sol-color-choice").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");
  const label=document.getElementById("solSelectedColor");if(label)label.textContent=window.solCurrentColor;
  const imgs=window.solCurrentImages||[];if(imgs[i])document.getElementById("solMainImage").src=imgs[i];
