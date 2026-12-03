@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "EYE | Beyond the Ordinary",
+  "short_name": "EYE",
+  "description": "EYE men's fashion store",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "icons": [
+    {
+      "src": "./eye-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
