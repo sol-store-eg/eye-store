@@ -330,7 +330,7 @@ async function loadProducts(){
  if(error){console.error(error);products=sampleProducts;renderProducts();toast("تعذر تحميل المنتجات من قاعدة البيانات؛ المعروض منتجات تجريبية.");return}
  products=(data||[]).map(p=>({...p,category:p.category||"كاجوال"}));
  renderProducts();
- let productHash="";try{productHash=location.hash.indexOf("#product-")===0?decodeURIComponent(location.hash.slice(9)):"";}catch(e){}
+ let productHash="";try{productHash=location.hash.indexOf("#product-")===0?decodeURIComponent(location.hash.slice(9)):"";if(!productHash)productHash=localStorage.getItem("eye_last_product")||"";}catch(e){}
  if(productHash&&!document.getElementById("solView"))openProductDetails(productHash);
 }
 function renderProducts(){
