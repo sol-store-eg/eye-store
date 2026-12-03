@@ -1,5 +1,5 @@
 -- EYE product page fields
--- Run this once in Supabase SQL Editor for the sol-store project.
+-- Run this once in Supabase SQL Editor for the EYE project.
 alter table public.products
   add column if not exists old_price numeric,
   add column if not exists delivery_text text,
