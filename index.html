@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101010">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./eye-icon.svg">
 <title>EYE | Beyond the Ordinary</title>
 <meta name="description" content="EYE — Beyond the Ordinary. Men's fashion, accessories and lifestyle.">
 <style>
@@ -557,6 +559,9 @@ async function saveHeroSlides(){
 renderHeroSlide();
 if(heroSlides.length>1)setInterval(()=>{heroSlideIndex=(heroSlideIndex+1)%heroSlides.length;renderHeroSlide()},5000);
 
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("EYE offline setup:",err)));}
 </script>
 </body>
 </html>
