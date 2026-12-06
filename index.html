@@ -503,7 +503,7 @@ function openProductDetails(id){
  window.eyeGalleryIndex=0;window.eyeGalleryStartX=null;
  const swipeArea=document.getElementById("eyeGallerySwipe");
  if(swipeArea){swipeArea.addEventListener("pointerdown",e=>{window.eyeGalleryStartX=e.clientX;});swipeArea.addEventListener("pointerup",e=>{if(window.eyeGalleryStartX===null)return;const dx=e.clientX-window.eyeGalleryStartX;window.eyeGalleryStartX=null;if(Math.abs(dx)>40)eyeShowImage(window.eyeGalleryIndex+(dx<0?1:-1),dx<0?1:-1,true);});}
- eyeStartGalleryTimer();history.replaceState({productId:String(p.id)},"",location.pathname+location.search+"#product-"+encodeURIComponent(String(p.id)));try{localStorage.setItem("eye_last_product",String(p.id));}catch(e){}window.eyeCurrentProduct=p;window.eyeCurrentImages=imgs;window.eyeCurrentQty=1;window.eyeCurrentColor=colors[0]||"";window.eyeCurrentSize="";
+ history.replaceState({productId:String(p.id)},"",location.pathname+location.search+"#product-"+encodeURIComponent(String(p.id)));try{localStorage.setItem("eye_last_product",String(p.id));}catch(e){}window.eyeCurrentProduct=p;window.eyeCurrentImages=imgs;window.eyeCurrentQty=1;window.eyeCurrentColor=colors[0]||"";window.eyeCurrentSize="";eyeStartGalleryTimer();
 }
 function eyeShowImage(index,direction=1,resetTimer=false){
  const imgs=window.eyeCurrentImages||[];if(!imgs.length)return;
