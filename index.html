@@ -521,7 +521,7 @@ function eyeSelectImage(index){eyeShowImage(index,index>=window.eyeGalleryIndex?
 function eyeStartGalleryTimer(){
  if(window.eyeGalleryTimer){clearInterval(window.eyeGalleryTimer);window.eyeGalleryTimer=null;}
  const imgs=window.eyeCurrentImages||[];
- if(imgs.length>1)window.eyeGalleryTimer=setInterval(()=>eyeShowImage((window.eyeGalleryIndex||0)+1,1,false),1000);
+ if(imgs.length>1)window.eyeGalleryTimer=setInterval(()=>eyeShowImage((window.eyeGalleryIndex||0)+1,1,false),3000);
 }
 function eyeChooseColor(i,btn){
  const p=window.eyeCurrentProduct;const cs=eyeOptionList(p.colors,"color");window.eyeCurrentColor=cs[i]||"";
