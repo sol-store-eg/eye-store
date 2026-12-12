@@ -1,51 +1,102 @@
-(()=> {
-"use strict";
+(()=>{"use strict";
 const roles=[
- {id:"top",label:"القطعة العلوية",test:p=>/تي ?شيرت|قميص|سويت|هودي|جاكيت|بلوفر|كنزة|shirt|hoodie|jacket|sweat/i.test(p.name||"")},
- {id:"bottom",label:"البنطلون",test:p=>/بنطلون|شورت|جينز|pants|trouser|shorts|jeans/i.test(p.name||"")},
- {id:"shoes",label:"الحذاء",test:p=>/حذاء|كوتش|سنيكرز|شبشب|جزمة|shoe|sneaker|boot/i.test(p.name||"")||/أحذية/.test(p.category||"")},
- {id:"extra",label:"الإكسسوارات",test:p=>/ساعة|حزام|محفظة|نظارة|شنطة|عطر|اكسسوار|إكسسوار|watch|belt|wallet|accessor/i.test(p.name||"")||/ساعات|إكسسوارات|عطور/.test(p.category||"")}
+{id:"top",label:"القطعة العلوية",test:p=>/تي ?شيرت|قميص|سويت|هودي|جاكيت|بلوفر|كنزة|shirt|hoodie|jacket|sweat/i.test(p.name||"")},
+{id:"bottom",label:"البنطلون",test:p=>/بنطلون|شورت|جينز|pants|trouser|shorts|jeans/i.test(p.name||"")},
+{id:"shoes",label:"الحذاء",test:p=>/حذاء|كوتش|سنيكرز|شبشب|جزمة|shoe|sneaker|boot/i.test(p.name||"")||/أحذية/.test(p.category||"")},
+{id:"extra",label:"الإكسسوارات",test:p=>/ساعة|حزام|محفظة|نظارة|شنطة|عطر|اكسسوار|إكسسوار|watch|belt|wallet|accessor/i.test(p.name||"")||/ساعات|إكسسوارات|عطور/.test(p.category||"")}
 ];
-let selected={top:null,bottom:null,shoes:null,extra:null},activeRole="top";
-const getProducts=()=>Array.isArray(window.products)?window.products.filter(p=>!String(p.id).startsWith("demo-")):[];
+let selected={top:null,bottom:null,shoes:null,extra:null},activeRole="top",sceneApi=null,chosenColor="#252525";
+const colors=["#171717","#f1eee5","#8b1e24","#263e61","#66704a","#b58b57","#777777"];
+const products=()=>Array.isArray(window.products)?window.products.filter(p=>!String(p.id).startsWith("demo-")):[];
 const money=v=>typeof window.money==="function"?window.money(v):(Number(v||0).toLocaleString("ar-EG")+" ج.م");
 const safe=v=>typeof window.safe==="function"?window.safe(v):String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function roleOf(p){return roles.find(r=>r.test(p))?.id||"top"}
 function launch(){
  if(!document.getElementById("eyeOutfitLayer")){
-  const layer=document.createElement("div");layer.id="eyeOutfitLayer";layer.dir="rtl";
-  layer.innerHTML='<div class="eye-outfit-head"><h2>EYE STYLE BUILDER</h2><button type="button" id="eyeOutfitClose">رجوع للمتجر</button></div><p class="eye-outfit-intro">كوّن إطلالتك بنفسك. اختر القطع المتاحة من منتجات EYE ثم أضف الطقم إلى سلة التسوق.</p><div class="eye-outfit-layout"><section class="eye-outfit-panel"><h3>طقمك المختار</h3><div class="eye-outfit-slots" id="eyeOutfitSlots"></div><div class="eye-outfit-total" id="eyeOutfitTotal">الإجمالي: 0 ج.م</div><button class="eye-outfit-action" id="eyeOutfitAdd">أضف الطقم للسلة</button><p class="eye-outfit-hint">اختيار القطع هنا لا يغيّر المخزون أو بيانات المنتجات. كل قطعة ستُضاف للسلة كمنتج مستقل.</p></section><section class="eye-outfit-panel"><h3>اختار قطعة لإضافتها</h3><div class="eye-outfit-filters" id="eyeOutfitFilters"></div><div class="eye-outfit-products" id="eyeOutfitProducts"></div></section></div>';
-  document.body.appendChild(layer);
-  document.getElementById("eyeOutfitClose").onclick=close;
-  document.getElementById("eyeOutfitAdd").onclick=addSet;
+ const l=document.createElement("div");l.id="eyeOutfitLayer";l.dir="rtl";
+ l.innerHTML='<div class="eye3-head"><h2>EYE VIRTUAL FITTING</h2><button class="eye3-btn" id="eye3Close">رجوع للمتجر</button></div><p class="eye3-sub">غرفة تجربة ثلاثية الأبعاد — اسحب المانيكان لتدويره 360 درجة، واختر القطع لتظهر عليه مباشرة.</p><div class="eye3-layout"><section class="eye3-stage"><span class="eye3-stage-label">EYE / 3D AVATAR</span><canvas id="eye3Canvas"></canvas><div class="eye3-controls"><button id="eye3Left">↶ تدوير</button><button id="eye3Reset">إعادة الوضع</button><button id="eye3Right">تدوير ↷</button></div><p class="eye3-hint">اسحب يمينًا أو يسارًا لتدوير المانيكان</p></section><section class="eye3-side"><h3>اختار الملابس للمانيكان</h3><div class="eye3-tabs" id="eye3Tabs"></div><div class="eye3-items" id="eye3Items"></div><div class="eye3-picked" id="eye3Picked"></div><h3>لون القطعة العلوية</h3><div class="eye3-colors" id="eye3Colors"></div><div class="eye3-total" id="eye3Total">الإجمالي: 0 ج.م</div><button class="eye3-btn" id="eye3Add">أضف الطقم للسلة</button><p class="eye3-note">هذا نموذج تجريبي ثلاثي الأبعاد تفاعلي. شكل الملابس على المانيكان تمثيل بصري أولي؛ مطابقة قصّة وتفاصيل كل منتج بدقة تحتاج ملفات 3D مخصصة للمنتجات.</p></section></div>';
+ document.body.appendChild(l);
+ document.getElementById("eye3Close").onclick=close;
+ document.getElementById("eye3Add").onclick=addSet;
+ document.getElementById("eye3Left").onclick=()=>sceneApi&&(sceneApi.rotation.y-=.45);
+ document.getElementById("eye3Right").onclick=()=>sceneApi&&(sceneApi.rotation.y+=.45);
+ document.getElementById("eye3Reset").onclick=()=>sceneApi&&(sceneApi.rotation.y=0);
  }
- document.getElementById("eyeOutfitLayer").classList.add("open");document.body.style.overflow="hidden";render();
+ document.getElementById("eyeOutfitLayer").classList.add("open");document.body.style.overflow="hidden";render();start3D();
 }
-function close(){const l=document.getElementById("eyeOutfitLayer");if(l)l.classList.remove("open");document.body.style.overflow=""}
+function close(){const l=document.getElementById("eyeOutfitLayer");if(l)l.classList.remove("open");document.body.style.overflow="";if(sceneApi){sceneApi.stop();sceneApi=null}}
 function render(){
- const filters=document.getElementById("eyeOutfitFilters");
- filters.innerHTML=roles.map(r=>'<button type="button" data-role="'+r.id+'" class="'+(activeRole===r.id?'active':'')+'">'+r.label+'</button>').join("");
- filters.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeRole=b.dataset.role;render()});
- document.getElementById("eyeOutfitSlots").innerHTML=roles.map(r=>{const p=selected[r.id];return '<div class="eye-outfit-slot"><strong>'+r.label+'</strong><span>'+(p?safe(p.name)+' — '+money(p.price):'لم يتم الاختيار بعد')+'</span>'+(p?'<button type="button" data-clear="'+r.id+'">إزالة</button>':'')+'</div>'}).join("");
- document.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{selected[b.dataset.clear]=null;render()});
- const total=Object.values(selected).reduce((n,p)=>n+(p?Number(p.price)||0:0),0);
- document.getElementById("eyeOutfitTotal").textContent="الإجمالي: "+money(total);
- const candidates=getProducts().filter(p=>roleOf(p)===activeRole);
- document.getElementById("eyeOutfitProducts").innerHTML=candidates.length?candidates.map(p=>{const img=(Array.isArray(p.gallery_urls)&&p.gallery_urls[0])||p.image_url||"";return '<article class="eye-outfit-product"><img src="'+safe(img)+'" alt="'+safe(p.name)+'" loading="lazy"><div><b>'+safe(p.name)+'</b><small>'+money(p.price)+'</small><button type="button" data-pick="'+safe(p.id)+'">اختيار القطعة</button></div></article>'}).join(""):'<p class="eye-outfit-hint">لا توجد منتجات واضحة لهذا النوع حاليًا. أضف منتجات بأسماء توضح نوع القطعة مثل تيشيرت أو بنطلون أو حذاء.</p>';
- document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const p=getProducts().find(x=>String(x.id)===b.dataset.pick);if(!p)return;selected[activeRole]=p;const next=roles.find(r=>!selected[r.id]);if(next)activeRole=next.id;render()});
+ const tabs=document.getElementById("eye3Tabs");tabs.innerHTML=roles.map(r=>'<button type="button" data-role="'+r.id+'" class="'+(activeRole===r.id?'active':'')+'">'+r.label+'</button>').join("");
+ tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeRole=b.dataset.role;render()});
+ const list=products().filter(p=>roleOf(p)===activeRole);
+ document.getElementById("eye3Items").innerHTML=list.length?list.map(p=>{const img=(Array.isArray(p.gallery_urls)&&p.gallery_urls[0])||p.image_url||"";return '<article class="eye3-item"><img src="'+safe(img)+'" alt="'+safe(p.name)+'" loading="lazy"><div><b>'+safe(p.name)+'</b><small>'+money(p.price)+'</small><button data-pick="'+safe(p.id)+'">جرّب على المانيكان</button></div></article>'}).join(""):'<p class="eye3-note">لا توجد منتجات مطابقة لهذا القسم حاليًا. راجع أسماء المنتجات وتصنيفاتها في لوحة الإدارة.</p>';
+ document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const p=products().find(x=>String(x.id)===b.dataset.pick);if(!p)return;selected[activeRole]=p;if(sceneApi)sceneApi.apply(activeRole,chosenColor);renderPicked()});
+ document.getElementById("eye3Colors").innerHTML=colors.map(c=>'<button class="eye3-color" style="background:'+c+'" data-color="'+c+'" aria-label="اختيار اللون" aria-pressed="'+(c===chosenColor)+'"></button>').join("");
+ document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{chosenColor=b.dataset.color;if(sceneApi)sceneApi.apply("top",chosenColor);document.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.color===chosenColor)))});
+ renderPicked();
 }
-function addSet(){
- const items=Object.values(selected).filter(Boolean);if(!items.length){if(window.toast)window.toast("اختار قطعة واحدة على الأقل");return}
- if(!Array.isArray(window.cart))window.cart=[];
- items.forEach(p=>{window.cart.push({id:p.id,name:p.name,price:Number(p.price)||0,qty:1,color:"",size:"",outfit:true})});
- if(typeof window.saveCart==="function")window.saveCart();
- close();if(typeof window.toast==="function")window.toast("تمت إضافة "+items.length+" قطعة إلى السلة");
- if(typeof window.openCart==="function")window.openCart();
+function renderPicked(){
+ const labels=roles.map(r=>'<p><b style="color:#d8b875">'+r.label+':</b> '+(selected[r.id]?safe(selected[r.id].name)+' — '+money(selected[r.id].price):'لم يتم الاختيار')+'</p>').join("");
+ document.getElementById("eye3Picked").innerHTML=labels;
+ const total=Object.values(selected).reduce((n,p)=>n+(p?Number(p.price)||0:0),0);document.getElementById("eye3Total").textContent="الإجمالي: "+money(total);
 }
-function mount(){
- if(document.getElementById("eyeOutfitLaunch"))return;
- const b=document.createElement("button");b.id="eyeOutfitLaunch";b.type="button";b.textContent="نسّق طقمك";b.onclick=launch;document.body.appendChild(b);
+function addSet(){const items=Object.values(selected).filter(Boolean);if(!items.length){if(window.toast)window.toast("اختار قطعة واحدة على الأقل");return}if(!Array.isArray(window.cart))window.cart=[];items.forEach(p=>window.cart.push({id:p.id,name:p.name,price:Number(p.price)||0,qty:1,color:"",size:"",outfit:true}));if(typeof window.saveCart==="function")window.saveCart();close();if(typeof window.toast==="function")window.toast("تمت إضافة "+items.length+" قطعة إلى السلة");if(typeof window.openCart==="function")window.openCart()}
+async function start3D(){
+ const canvas=document.getElementById("eye3Canvas");if(!canvas||canvas.dataset.ready)return;canvas.dataset.ready="1";
+ try{
+ const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+ if(!document.getElementById("eyeOutfitLayer")?.classList.contains("open"))return;
+ const scene=new THREE.Scene();scene.background=new THREE.Color("#171717");
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.35,6.7);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.HemisphereLight(0xffffff,0x34302b,2.2));
+ const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(3,5,5);scene.add(key);
+ const rim=new THREE.DirectionalLight(0xd6b36e,1.8);rim.position.set(-4,3,-3);scene.add(rim);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshStandardMaterial({color:0x252525,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.55;scene.add(floor);
+ const avatar=new THREE.Group();scene.add(avatar);
+ const skin=new THREE.MeshStandardMaterial({color:0xb98e72,roughness:.82});
+ const dark=new THREE.MeshStandardMaterial({color:0x292929,roughness:.8});
+ const garmentTop=new THREE.MeshStandardMaterial({color:chosenColor,roughness:.78});
+ const garmentBottom=new THREE.MeshStandardMaterial({color:0x30343a,roughness:.82});
+ const garmentShoes=new THREE.MeshStandardMaterial({color:0x111111,roughness:.7});
+ function mesh(g,m,x,y,z,rx=0,ry=0,rz=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);avatar.add(o);return o}
+ function capsule(x,y,z,r,len,mat,axis="y"){const g=new THREE.CapsuleGeometry(r,len,8,16);const o=mesh(g,mat,x,y,z);if(axis==="x")o.rotation.z=Math.PI/2;return o}
+ // Stylized, full-body human mannequin with articulated-looking proportions.
+ capsule(0,.45,0,.43,.62,skin); // torso base
+ mesh(new THREE.SphereGeometry(.27,32,24),skin,0,1.12,0); // head
+ capsule(0,1.40,0,.055,.13,skin); // neck
+ capsule(-.52,.50,0,.115,.55,skin,"y");capsule(.52,.50,0,.115,.55,skin,"y");
+ capsule(-.72,-.12,0,.085,.52,skin,"y");capsule(.72,-.12,0,.085,.52,skin,"y");
+ capsule(-.22,-.82,0,.14,.62,skin,"y");capsule(.22,-.82,0,.14,.62,skin,"y");
+ capsule(-.22,-1.28,.05,.105,.20,skin,"y");capsule(.22,-1.28,.05,.105,.20,skin,"y");
+ // blank featureless face plate and ears
+ mesh(new THREE.SphereGeometry(.045,16,12),skin,-.27,1.12,0);mesh(new THREE.SphereGeometry(.045,16,12),skin,.27,1.12,0);
+ // clothing meshes overlay body; color can be changed instantly.
+ const shirt=mesh(new THREE.CylinderGeometry(.47,.39,.72,32,1,false),garmentTop,0,.48,.015);shirt.scale.z=.72;
+ const collar=mesh(new THREE.TorusGeometry(.12,.035,10,32),dark,0,.87,.01);collar.rotation.x=Math.PI/2;
+ const sleeveL=mesh(new THREE.CylinderGeometry(.13,.105,.48,20),garmentTop,-.53,.54,0,0,0,-.28);
+ const sleeveR=mesh(new THREE.CylinderGeometry(.13,.105,.48,20),garmentTop,.53,.54,0,0,0,.28);
+ const pantsL=mesh(new THREE.CylinderGeometry(.13,.105,.83,24),garmentBottom,-.22,-.78,.015,0,0,-.025);
+ const pantsR=mesh(new THREE.CylinderGeometry(.13,.105,.83,24),garmentBottom,.22,-.78,.015);
+ const shoesL=mesh(new THREE.BoxGeometry(.22,.12,.40),garmentShoes,-.22,-1.43,.10);
+ const shoesR=mesh(new THREE.BoxGeometry(.22,.12,.40),garmentShoes,.22,-1.43,.10);
+ const belt=mesh(new THREE.TorusGeometry(.31,.025,8,32),dark,0,.02,.01);belt.rotation.x=Math.PI/2;
+ function apply(role,color){if(role==="top"){garmentTop.color.set(color);shirt.visible=!!selected.top||true;sleeveL.visible=true;sleeveR.visible=true}
+ if(role==="bottom")garmentBottom.color.set(color||"#30343a");
+ if(role==="shoes")garmentShoes.color.set(color||"#111111")}
+ let raf=0,rotation=0,drag=false,lastX=0;
+ const resize=()=>{const w=canvas.clientWidth||400,h=canvas.clientHeight||500;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+ const obs=new ResizeObserver(resize);obs.observe(canvas);resize();
+ const down=e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture?.(e.pointerId)};
+ const move=e=>{if(!drag)return;rotation+=(e.clientX-lastX)*.012;lastX=e.clientX;avatar.rotation.y=rotation};
+ const up=()=>{drag=false};canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
+ const animate=()=>{raf=requestAnimationFrame(animate);renderer.render(scene,camera)};animate();
+ sceneApi={rotation:0,apply:(role,color)=>apply(role,color),stop:()=>{cancelAnimationFrame(raf);obs.disconnect();renderer.dispose();canvas.dataset.ready="";canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up)}};
+ const left=document.getElementById("eye3Left"),right=document.getElementById("eye3Right"),reset=document.getElementById("eye3Reset");
+ left.onclick=()=>{rotation-=.55;avatar.rotation.y=rotation};right.onclick=()=>{rotation+=.55;avatar.rotation.y=rotation};reset.onclick=()=>{rotation=0;avatar.rotation.y=0};
+ sceneApi.apply("top",chosenColor);
+ }catch(err){console.error("EYE 3D fitting room failed",err);canvas.dataset.ready="";canvas.parentElement.insertAdjacentHTML("beforeend",'<p style="position:absolute;inset:45% 12px auto;text-align:center;color:#e6c77f">تعذر تحميل محرك العرض ثلاثي الأبعاد. تأكد من اتصال الإنترنت ثم أعد فتح الغرفة.</p>')}
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
-window.openEyeOutfitBuilder=launch;
+function mount(){if(document.getElementById("eyeOutfitLaunch"))return;const b=document.createElement("button");b.id="eyeOutfitLaunch";b.type="button";b.textContent="غرفة التجربة 3D";b.onclick=launch;document.body.appendChild(b)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();window.openEyeOutfitBuilder=launch;
 })();
