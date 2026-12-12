@@ -167,6 +167,7 @@ footer p{font-size:11px;letter-spacing:2px;margin:6px}
 @media(max-width:900px){.eye-reference-header{height:86px;padding:8px 2%;gap:14px}.header-eye-logo{width:155px;height:65px}.reference-links{gap:4px}.reference-link{font-size:17px;padding:10px 6px;gap:7px}.reference-link span{font-size:13px}.bottom-nav{height:84px}}
 @media(max-width:650px){.eye-reference-header{height:auto;min-height:70px;padding:7px 8px;gap:8px;justify-content:space-between}.header-eye-logo{width:115px;height:50px}.header-sep{display:none}.reference-links{justify-content:space-around;gap:2px;flex:1}.reference-link{font-size:17px;padding:8px 4px;gap:4px}.reference-link span{font-size:0}.reference-link b{font-size:9px;min-width:16px;height:16px}.eye-reference-hero{aspect-ratio:1536/652}.eye-reference-hero .hero-slide{background-size:100% 132.52%}.eye-reference-hero .reference-shop-hotspot{left:50%;top:73%;width:22%;height:12%}.bottom-nav{height:78px}}
 </style>
+  <link rel="stylesheet" href="./eye-outfit-builder.css">
 </head>
 <body>
 <header class="topbar eye-reference-header">
@@ -588,5 +589,6 @@ if(heroSlides.length>1)setInterval(()=>{heroSlideIndex=(heroSlideIndex+1)%heroSl
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("EYE offline setup:",err)));}
 </script>
+  <script src="./eye-outfit-builder.js"></script>
 </body>
 </html>
