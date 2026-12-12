@@ -1,5 +1,5 @@
-const CACHE_NAME = "eye-shell-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./eye-icon.svg"];
+const CACHE_NAME = "eye-shell-v2";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./eye-icon.svg", "./eye-outfit-builder.css", "./eye-outfit-builder.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
