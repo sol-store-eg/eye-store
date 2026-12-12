@@ -239,11 +239,29 @@ footer p{font-size:11px;letter-spacing:2px;margin:6px}
   <a class="nav-item active" href="#home"><span class="ico">◆</span><span>Home</span></a>
   <a class="nav-item" href="#categories"><span class="ico">▦</span><span>Categories</span></a>
   <button class="nav-item" onclick="openCart()"><span class="ico">🛒</span><span>Cart</span></button>
+  <button class="nav-item" id="customerNav" onclick="openCustomerAuth()"><span class="ico">♙</span><span>حسابي</span></button>
   <button class="nav-item" id="adminNav" onclick="openLogin()"><span class="ico">♙</span><span>Admin</span></button>
   <button class="nav-item hidden" id="addNav" onclick="openProductForm()"><span class="ico">⊕</span><span>Add Product</span></button>
   <button class="nav-item hidden" id="logoutNav" onclick="adminLogout()"><span class="ico">⇥</span><span>Logout</span></button>
 </nav>
 
+<div class="modal-backdrop" id="customerAuthModal">
+ <div class="modal">
+  <div class="modal-head"><h3>حساب EYE</h3><button class="close" onclick="closeModal('customerAuthModal')">×</button></div>
+  <div id="customerPhoneStep">
+   <p class="notice">سجّل برقم موبايلك لتجربة الملابس وحفظ اختياراتك. هنرسل لك كود تحقق SMS.</p>
+   <div class="field"><label for="customerPhone">رقم الموبايل</label><input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></div>
+   <button class="btn" id="sendCustomerOtp" type="button" style="width:100%" onclick="sendCustomerOtp()">إرسال كود التحقق</button>
+  </div>
+  <div id="customerOtpStep" hidden>
+   <p class="notice">أدخل كود التحقق المرسل إلى <b id="customerPhoneLabel"></b></p>
+   <div class="field"><label for="customerOtp">كود التحقق</label><input id="customerOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" dir="ltr"></div>
+   <button class="btn" id="verifyCustomerOtp" type="button" style="width:100%" onclick="verifyCustomerOtp()">تأكيد الرقم</button>
+   <button class="btn secondary" type="button" style="width:100%;margin-top:8px" onclick="resetCustomerOtp()">تغيير الرقم</button>
+  </div>
+  <p class="notice" id="customerAuthStatus" aria-live="polite"></p>
+ </div>
+</div>
 <div class="modal-backdrop" id="loginModal">
  <div class="modal">
   <div class="modal-head"><h3>دخول الإدارة</h3><button class="close" onclick="closeModal('loginModal')">×</button></div>
@@ -368,6 +386,61 @@ function checkoutWhatsApp(){
  const lines=["مرحبًا، أريد طلب المنتجات التالية من متجر EYE:","",...cart.map(x=>`- ${x.name}${x.color?" - اللون: "+x.color:""}${x.size?" - المقاس: "+x.size:""} × ${x.qty} = ${money(x.price*x.qty)}`),"",`الإجمالي: ${money(cart.reduce((n,x)=>n+x.price*x.qty,0))}`];
  const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(lines.join("\n"));
  window.open(url,"_blank"); 
+}
+
+
+let customerPhonePending="";
+function normalizeEgyptPhone(raw){
+ let n=String(raw||"").replace(/[\\s()+.-]/g,"");
+ if(n.startsWith("00"))n=n.slice(2);
+ if(n.startsWith("0"))n="20"+n.slice(1);
+ if(/^1[0125]\\d{8}$/.test(n))n="20"+n;
+ return /^201[0125]\\d{8}$/.test(n)?"+"+n:null;
+}
+function openCustomerAuth(){
+ if(!db){toast("خدمة الحسابات غير متاحة حاليًا");return}
+ showModal("customerAuthModal");
+ const {data}=db.auth.getSession().then(({data})=>{
+  const user=data.session?.user;
+  if(user?.phone){document.getElementById("customerAuthStatus").textContent="أنت مسجل الدخول بالفعل: "+user.phone}
+ });
+}
+async function sendCustomerOtp(){
+ const phone=normalizeEgyptPhone(document.getElementById("customerPhone").value);
+ const status=document.getElementById("customerAuthStatus");
+ if(!phone){status.textContent="اكتب رقم موبايل مصري صحيح يبدأ بـ 01.";return}
+ if(!db){status.textContent="تعذر الاتصال بالخدمة.";return}
+ const btn=document.getElementById("sendCustomerOtp");btn.disabled=true;status.textContent="جارٍ إرسال الكود...";
+ try{
+  const {error}=await db.auth.signInWithOtp({phone,options:{shouldCreateUser:true}});
+  if(error)throw error;
+  customerPhonePending=phone;
+  document.getElementById("customerPhoneLabel").textContent=phone;
+  document.getElementById("customerPhoneStep").hidden=true;
+  document.getElementById("customerOtpStep").hidden=false;
+  status.textContent="تم طلب إرسال كود التحقق. قد يستغرق وصول الرسالة دقيقة.";
+ }catch(e){status.textContent=e.message||"لم نتمكن من إرسال الكود. راجع إعدادات SMS وحاول مرة أخرى."}
+ finally{btn.disabled=false}
+}
+async function verifyCustomerOtp(){
+ const token=document.getElementById("customerOtp").value.trim();
+ const status=document.getElementById("customerAuthStatus");
+ if(!/^\\d{4,8}$/.test(token)){status.textContent="أدخل كود التحقق بشكل صحيح.";return}
+ const btn=document.getElementById("verifyCustomerOtp");btn.disabled=true;status.textContent="جارٍ التحقق...";
+ try{
+  const {data,error}=await db.auth.verifyOtp({phone:customerPhonePending,token,type:"sms"});
+  if(error)throw error;
+  status.textContent="تم تأكيد رقمك بنجاح.";
+  document.getElementById("customerNav").querySelector("span:last-child").textContent="حسابي ✓";
+  setTimeout(()=>closeModal("customerAuthModal"),900);
+ }catch(e){status.textContent=e.message||"الكود غير صحيح أو انتهت صلاحيته."}
+ finally{btn.disabled=false}
+}
+function resetCustomerOtp(){
+ document.getElementById("customerPhoneStep").hidden=false;
+ document.getElementById("customerOtpStep").hidden=true;
+ document.getElementById("customerOtp").value="";
+ document.getElementById("customerAuthStatus").textContent="";
 }
 
 function openLogin(){showModal("loginModal")}
