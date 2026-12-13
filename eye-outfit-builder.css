@@ -111,3 +111,16 @@ body{background:#f5f0df!important;color:#29251e!important}
 @media(max-width:760px){.eye3-stage{height:58vh!important;min-height:470px!important;max-height:680px!important}}
 #eye3Canvas{touch-action:pan-y!important}
 .eye3-model-status{position:absolute;top:42px;left:16px;right:16px;z-index:3;text-align:center;color:#ead8b0;font-size:12px;pointer-events:none}
+
+/* Definitive header mark: recreate the EYE eye-shaped emblem in warm brown and gold. */
+.eye-reference-header .header-eye-logo{display:flex!important;align-items:center;justify-content:center;width:210px;height:82px;flex:none;background:none!important;background-image:none!important;filter:none!important;opacity:1!important;color:#6b4a19!important}
+.eye-reference-header .header-eye-logo svg{display:block!important;width:100%;height:100%;overflow:visible}
+@media(max-width:900px){.eye-reference-header .header-eye-logo{width:155px;height:65px}}
+@media(max-width:650px){.eye-reference-header .header-eye-logo{width:118px;height:54px}}
+/* Keep the 3D canvas visible and correctly sized on mobile. */
+#eyeOutfitLayer .eye3-stage{position:relative;min-height:560px;overflow:hidden}
+#eyeOutfitLayer #eye3Canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+#eyeOutfitLayer .eye3-stage-label{z-index:4;position:absolute;top:24px;left:24px;pointer-events:none}
+#eyeOutfitLayer .eye3-controls,#eyeOutfitLayer .eye3-hint{z-index:5;position:relative;pointer-events:auto}
+#eyeOutfitLayer .eye3-model-status{z-index:6}
+@media(max-width:760px){#eyeOutfitLayer .eye3-stage{height:58vh;min-height:470px;max-height:680px}}
