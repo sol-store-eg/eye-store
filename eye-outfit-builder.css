@@ -32,3 +32,63 @@
 .eye3-color[aria-pressed=true]{outline:2px solid #d5b16c;outline-offset:3px}
 .eye3-note{font-size:11px;color:#aaa;line-height:1.7;margin-top:10px}
 @media(max-width:760px){#eyeOutfitLayer{padding:10px 10px 84px}.eye3-layout{grid-template-columns:1fr}.eye3-stage{min-height:470px;height:56vh;max-height:620px}.eye3-side{padding:12px}.eye3-items{max-height:330px}.eye3-item img{height:110px}}
+
+
+/* EYE warm editorial storefront palette — inspired by the supplied mobile reference */
+:root{--black:#f5f0df;--panel:#fffdf6;--panel2:#eee7d4;--white:#29251e;--gold:#b68a24;--muted:#777064;--line:#ded5c1;--danger:#b94d42}
+body{background:#f5f0df!important;color:#29251e!important}
+.topbar,.eye-reference-header{background:#f8f3e4!important;border-bottom:1px solid #e3d9c2!important;box-shadow:0 4px 18px #6c542014!important}
+.header-eye-logo{filter:brightness(.22) sepia(.25)!important}
+.top-separator,.header-sep{background:#b9aa8d!important}
+.reference-link,.admin-top,.top-icon{color:#342d22!important}
+.reference-link.active{color:#a67c19!important;border-color:#b68a24!important}
+.reference-link b,.cart-top b{background:#c29426!important;color:#fff!important}
+.hero{background:#e9dfc4!important}
+.hero:before{filter:none!important;opacity:.82!important;background:linear-gradient(90deg,rgba(246,239,216,.08),rgba(246,239,216,.74) 48%,#f5f0df 100%),url("https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1900&q=90") left 35%/cover no-repeat!important}
+.hero:after{background:linear-gradient(0deg,rgba(246,239,216,.22),transparent 40%)!important}
+.hero h1{color:#29251e!important}.hero h1 em,.hero p i{color:#b68a24!important}
+.hero p{color:#625a4b!important}
+.hero-cta{background:#b68a24!important;border-color:#b68a24!important;color:#fff!important}
+.hero-cta:hover{background:#9b741b!important}
+.category-showcase{background:#eee7d4!important;border-color:#ddd2b8!important}
+.category-card{border-color:#d7cbb2!important;background:#e7dec9!important}
+.category-card:before{filter:none!important}
+.category-card:after{background:linear-gradient(0deg,rgba(38,31,20,.72),rgba(38,31,20,.02) 78%)!important}
+.products-section,.statement,footer{background:#f5f0df!important;color:#29251e!important}
+.section-head h2,.statement h2{color:#29251e!important}
+.section-head p,.statement p,footer p{color:#776d5c!important}
+.product-card,.eye-product-card-info,.eye-trust-card{background:#fffdf6!important;border-color:#e2d8c4!important;color:#29251e!important;box-shadow:0 5px 18px #5b48200c}
+.product-info h3,.product-card h3,.product-card p{color:#342d22!important}
+.product-info p,.product-description{color:#716858!important}
+.price,.eye-price-line strong{color:#a77b18!important}
+.filter{background:#f8f3e7!important;border-color:#d8cdb7!important;color:#4b4234!important}
+.filter.active,.filter:hover{background:#efe4c9!important;color:#a77b18!important;border-color:#b68a24!important}
+.empty{background:#fffdf6!important;color:#6d6251!important;border-color:#ded5c1!important}
+.small-btn,.btn,.eye-add-cart{background:#b68a24!important;border-color:#b68a24!important;color:#fff!important}
+.small-btn.secondary,.btn.secondary{background:transparent!important;color:#594a2b!important}
+.bottom-nav{background:#fffaf0!important;border-color:#dfd4bf!important;box-shadow:0 -5px 20px #5b482018!important}
+.nav-item{color:#4a4133!important;border-color:#ded4c1!important}
+.nav-item .ico{color:#514735!important}.nav-item.active,.nav-item.active .ico,.nav-item b{color:#a77b18!important}
+.modal,.eye-view{background:#f5f0df!important;color:#29251e!important;border-color:#d8cdb7!important}
+.modal-head h3,.field label,.eye-detail-info h2,.eye-view h2{color:#342d22!important}
+.field input,.field textarea,.field select{background:#fffdf7!important;color:#29251e!important;border-color:#d8cdb7!important}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#b68a24!important}
+.eye-view-head{border-color:#ded5c1!important}
+.eye-view button{background:#fffaf0!important;color:#342d22!important;border-color:#c9b98f!important}
+.eye-choice{background:#fffaf0!important;color:#342d22!important;border-color:#c9b98f!important}
+.eye-choice.selected{background:#b68a24!important;color:#fff!important;border-color:#b68a24!important}
+.eye-trust-card h3,.eye-delivery{color:#a77b18!important}
+.eye-trust-card p,.eye-detail-info p{color:#625a4b!important}
+#eyeOutfitLaunch{background:#b68a24!important;border-color:#b68a24!important;color:#fff!important}
+#eyeOutfitLayer{background:#f5f0df!important;color:#29251e!important}
+.eye3-head{border-color:#ded5c1!important}
+.eye3-head h2,.eye3-side h3{color:#9b741b!important}
+.eye3-sub,.eye3-note,.eye3-picked p{color:#655c4d!important}
+.eye3-btn,.eye3-item button{background:#b68a24!important;border-color:#b68a24!important;color:#fff!important}
+.eye3-side{background:#fffaf0!important;border-color:#e0d5bf!important}
+.eye3-tabs button{background:#f4eddb!important;color:#4d4435!important;border-color:#d9ceb8!important}
+.eye3-tabs button.active{color:#a77b18!important;border-color:#b68a24!important}
+.eye3-item{background:#fffdf7!important;border-color:#e1d7c4!important;color:#29251e!important}
+.eye3-item b{color:#342d22!important}.eye3-item small,.eye3-total{color:#a77b18!important}
+.eye3-stage{background:#242a33!important;border-color:#8e8b83!important}
+@media(max-width:650px){.hero:before{background:linear-gradient(90deg,rgba(246,239,216,.1),rgba(246,239,216,.72) 55%,#f5f0df 100%),url("https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1100&q=85") 28% center/cover no-repeat!important}}
