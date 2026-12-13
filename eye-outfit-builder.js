@@ -5,7 +5,9 @@ const roles=[
 {id:"shoes",label:"الحذاء",test:p=>/حذاء|كوتش|سنيكرز|شبشب|جزمة|shoe|sneaker|boot|footwear/i.test((p.name||"")+" "+(p.category||""))||/أحذية/.test(p.category||"")},
 {id:"extra",label:"الإكسسوارات",test:p=>/ساعة|حزام|محفظة|نظارة|شنطة|عطر|اكسسوار|إكسسوار|watch|belt|wallet|accessor|fragrance|perfume/i.test((p.name||"")+" "+(p.category||""))||/ساعات|إكسسوارات|عطور|إكسسوارات/.test(p.category||"")}
 ];
-let selected={top:null,bottom:null,shoes:null,extra:null},activeRole="top",sceneApi=null,chosenColor="#252525";
+let selected={top:null,bottom:null,shoes:null,extra:null},activeRole="top",activeDepartment="الكل",sceneApi=null,chosenColor="#252525";
+ const departments=[{label:"الكل",re:/.*/},{label:"كاجوال",re:/كاجوال|casual/i},{label:"ملابس رياضية",re:/رياضي|sportswear|sport/i},{label:"ساعات",re:/ساعات|ساعة|watch/i},{label:"أحذية",re:/أحذية|حذاء|كوتش|shoe|sneaker|boot/i},{label:"إكسسوارات",re:/إكسسوارات|اكسسوارات|إكسسوار|اكسسوار|accessor|belt|wallet|نظارة|حزام/i},{label:"عطور",re:/عطور|عطر|fragrance|perfume|body splash/i},{label:"ملابس داخلية",re:/ملابس داخلية|underwear|بوكسر|داخلي/i}];
+ function inDepartment(p){if(activeDepartment==="الكل")return true;const d=departments.find(x=>x.label===activeDepartment);return !!d&&d.re.test((p.category||"")+" "+(p.name||""))}
 const colors=["#171717","#f1eee5","#8b1e24","#263e61","#66704a","#b58b57","#777777"];
 const products=()=>Array.isArray(window.products)?window.products.filter(p=>!String(p.id).startsWith("demo-")):[];
 const money=v=>typeof window.money==="function"?window.money(v):(Number(v||0).toLocaleString("ar-EG")+" ج.م");
@@ -14,7 +16,7 @@ function roleOf(p){return roles.find(r=>r.test(p))?.id||"top"}
 function launch(){
  if(!document.getElementById("eyeOutfitLayer")){
  const l=document.createElement("div");l.id="eyeOutfitLayer";l.dir="rtl";
- l.innerHTML='<div class="eye3-head"><h2>EYE VIRTUAL FITTING</h2><button class="eye3-btn" id="eye3Close">رجوع للمتجر</button></div><p class="eye3-sub">غرفة تجربة ثلاثية الأبعاد — اسحب المانيكان لتدويره 360 درجة، واختر القطع لتظهر عليه مباشرة.</p><div class="eye3-layout"><section class="eye3-stage"><span class="eye3-stage-label">EYE / 3D AVATAR</span><canvas id="eye3Canvas"></canvas><div class="eye3-controls"><button id="eye3Left">↶ تدوير</button><button id="eye3Reset">إعادة الوضع</button><button id="eye3Right">تدوير ↷</button></div><p class="eye3-hint">اسحب يمينًا أو يسارًا لتدوير المانيكان</p></section><section class="eye3-side"><h3>اختار الملابس للمانيكان</h3><div class="eye3-tabs" id="eye3Tabs"></div><div class="eye3-items" id="eye3Items"></div><div class="eye3-picked" id="eye3Picked"></div><h3>لون القطعة العلوية</h3><div class="eye3-colors" id="eye3Colors"></div><div class="eye3-total" id="eye3Total">الإجمالي: 0 ج.م</div><button class="eye3-btn" id="eye3Add">أضف الطقم للسلة</button><p class="eye3-note">هذا نموذج تجريبي ثلاثي الأبعاد تفاعلي. شكل الملابس على المانيكان تمثيل بصري أولي؛ مطابقة قصّة وتفاصيل كل منتج بدقة تحتاج ملفات 3D مخصصة للمنتجات.</p></section></div>';
+ l.innerHTML='<div class="eye3-head"><h2>EYE VIRTUAL FITTING</h2><button class="eye3-btn" id="eye3Close">رجوع للمتجر</button></div><p class="eye3-sub">غرفة تجربة ثلاثية الأبعاد — اسحب المانيكان لتدويره 360 درجة، واختر القطع لتظهر عليه مباشرة.</p><div class="eye3-layout"><section class="eye3-stage"><span class="eye3-stage-label">EYE / 3D AVATAR</span><canvas id="eye3Canvas"></canvas><div class="eye3-controls"><button id="eye3Left">↶ تدوير</button><button id="eye3Reset">إعادة الوضع</button><button id="eye3Right">تدوير ↷</button></div><p class="eye3-hint">اسحب يمينًا أو يسارًا لتدوير المانيكان</p></section><section class="eye3-side"><h3>اختار الملابس للمانيكان</h3><div class="eye3-tabs" id="eye3Tabs"></div><div class="eye3-items" id="eye3Items"></div><div class="eye3-picked" id="eye3Picked"></div><h3>لون القطعة العلوية</h3><div class="eye3-colors" id="eye3Colors"></div><div class="eye3-total" id="eye3Total">الإجمالي: 0 ج.م</div><button class="eye3-btn" id="eye3Add">أضف الطقم للسلة</button><p class="eye3-note">هذا نموذج تجريبي ثلاثي الأبعاد تفاعلي. شكل الملابس على المانيكان تمثيل بصري أولي؛ مطابقة قصّة وتفاصيل كل منتج بدقة تحتاج ملفات 3D مخصصة للمنتجات.</p></section></div><nav class="eye3-departments" id="eye3Departments" aria-label="كل أقسام المتجر"></nav>';
  document.body.appendChild(l);
  document.getElementById("eye3Close").onclick=close;
  document.getElementById("eye3Add").onclick=addSet;
@@ -27,10 +29,13 @@ function launch(){
 function close(){const l=document.getElementById("eyeOutfitLayer");if(l)l.classList.remove("open");document.body.style.overflow="";if(sceneApi){sceneApi.stop();sceneApi=null}}
 function render(){
  const tabs=document.getElementById("eye3Tabs");tabs.innerHTML=roles.map(r=>'<button type="button" data-role="'+r.id+'" class="'+(activeRole===r.id?'active':'')+'">'+r.label+'</button>').join("");
- tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeRole=b.dataset.role;render()});
- const list=products().filter(p=>roleOf(p)===activeRole);
+ tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeRole=b.dataset.role;activeDepartment="الكل";render()});
+ const deptNav=document.getElementById("eye3Departments");
+ deptNav.innerHTML=departments.map(d=>"<button type='button' data-department='"+d.label+"' class='"+(activeDepartment===d.label?"active":"")+"'>"+d.label+"</button>").join("");
+ deptNav.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeDepartment=b.dataset.department;render()});
+ const list=products().filter(p=>activeDepartment==="الكل"?roleOf(p)===activeRole:inDepartment(p));
  document.getElementById("eye3Items").innerHTML=list.length?list.map(p=>{const img=(Array.isArray(p.gallery_urls)&&p.gallery_urls[0])||p.image_url||"";return '<article class="eye3-item"><img src="'+safe(img)+'" alt="'+safe(p.name)+'" loading="lazy"><div><b>'+safe(p.name)+'</b><small>'+money(p.price)+'</small><button data-pick="'+safe(p.id)+'">جرّب على المانيكان</button></div></article>'}).join(""):'<p class="eye3-note">لا توجد منتجات مطابقة لهذا القسم حاليًا. راجع أسماء المنتجات وتصنيفاتها في لوحة الإدارة.</p>';
- document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const p=products().find(x=>String(x.id)===b.dataset.pick);if(!p)return;selected[activeRole]=p;if(sceneApi)sceneApi.apply(activeRole,chosenColor);renderPicked()});
+ document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const p=products().find(x=>String(x.id)===b.dataset.pick);if(!p)return;const slot=roleOf(p);selected[slot]=p;activeRole=slot;if(sceneApi)sceneApi.apply(slot,chosenColor);renderPicked()});
  document.getElementById("eye3Colors").innerHTML=colors.map(c=>'<button class="eye3-color" style="background:'+c+'" data-color="'+c+'" aria-label="اختيار اللون" aria-pressed="'+(c===chosenColor)+'"></button>').join("");
  document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{chosenColor=b.dataset.color;if(sceneApi)sceneApi.apply("top",chosenColor);document.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.color===chosenColor)))});
  renderPicked();
