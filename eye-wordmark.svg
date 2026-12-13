@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 170" role="img" aria-label="EYE — Beyond the Ordinary">
+<rect width="520" height="170" fill="none"/>
+<path d="M20 82 C83 18 165 8 260 8 C355 8 437 18 500 82 C437 146 355 156 260 156 C165 156 83 146 20 82Z" fill="none" stroke="#f4ead3" stroke-width="7"/>
+<path d="M46 82 H474" stroke="#c6a15b" stroke-width="3" opacity=".85"/>
+<text x="260" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="100" font-weight="300" letter-spacing="9" fill="#fff8e8">EYE</text>
+<text x="260" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" letter-spacing="4" fill="#d3ad68">BEYOND THE ORDINARY.</text>
+</svg>
