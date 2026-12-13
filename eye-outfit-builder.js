@@ -78,7 +78,7 @@ async function start3D(){
   const ring=new THREE.Mesh(new THREE.TorusGeometry(1.18,.012,8,96),new THREE.MeshBasicMaterial({color:0xc9a765,transparent:true,opacity:.55}));
   ring.rotation.x=Math.PI/2;ring.position.y=-1.325;scene.add(ring);
   avatar=new THREE.Group();scene.add(avatar);
-  const modelUrl="https://cdn.mint.gg/owned-artifacts/71e8b7f4b55a4c38f0ab715ce205305789656b5164c9f9f899c4cb6f4c520de4";
+  const modelUrl="https://cdn.mint.gg/owned-artifacts/2382e53bcb9a9c7032727b16f69a025afb4e76580c04ee461fe0e4849d30aa7a";
   const gltf=await new GLTFLoader().loadAsync(modelUrl);
   const model=gltf.scene;
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide;}}});
