@@ -1,9 +1,9 @@
 (()=>{"use strict";
 const roles=[
-{id:"top",label:"القطعة العلوية",test:p=>/تي ?شيرت|قميص|سويت|هودي|جاكيت|بلوفر|كنزة|shirt|hoodie|jacket|sweat/i.test(p.name||"")},
-{id:"bottom",label:"البنطلون",test:p=>/بنطلون|شورت|جينز|pants|trouser|shorts|jeans/i.test(p.name||"")},
-{id:"shoes",label:"الحذاء",test:p=>/حذاء|كوتش|سنيكرز|شبشب|جزمة|shoe|sneaker|boot/i.test(p.name||"")||/أحذية/.test(p.category||"")},
-{id:"extra",label:"الإكسسوارات",test:p=>/ساعة|حزام|محفظة|نظارة|شنطة|عطر|اكسسوار|إكسسوار|watch|belt|wallet|accessor/i.test(p.name||"")||/ساعات|إكسسوارات|عطور/.test(p.category||"")}
+{id:"top",label:"القطعة العلوية",test:p=>/تي ?شيرت|قميص|سويت|هودي|جاكيت|بلوفر|كنزة|shirt|hoodie|jacket|sweat|top|علوي/i.test((p.name||"")+" "+(p.category||""))},
+{id:"bottom",label:"البنطلون",test:p=>/بنطلون|شورت|جينز|pants|trouser|shorts|jeans|bottom|سفلي/i.test((p.name||"")+" "+(p.category||""))},
+{id:"shoes",label:"الحذاء",test:p=>/حذاء|كوتش|سنيكرز|شبشب|جزمة|shoe|sneaker|boot|footwear/i.test((p.name||"")+" "+(p.category||""))||/أحذية/.test(p.category||"")},
+{id:"extra",label:"الإكسسوارات",test:p=>/ساعة|حزام|محفظة|نظارة|شنطة|عطر|اكسسوار|إكسسوار|watch|belt|wallet|accessor|fragrance|perfume/i.test((p.name||"")+" "+(p.category||""))||/ساعات|إكسسوارات|عطور|إكسسوارات/.test(p.category||"")}
 ];
 let selected={top:null,bottom:null,shoes:null,extra:null},activeRole="top",sceneApi=null,chosenColor="#252525";
 const colors=["#171717","#f1eee5","#8b1e24","#263e61","#66704a","#b58b57","#777777"];
@@ -46,15 +46,22 @@ async function start3D(){
  try{
  const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
  if(!document.getElementById("eyeOutfitLayer")?.classList.contains("open"))return;
- const scene=new THREE.Scene();scene.background=new THREE.Color("#171717");
- const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.35,6.7);
+ const scene=new THREE.Scene();scene.background=new THREE.Color("#252b34");
+ const camera=new THREE.PerspectiveCamera(31,1,.1,100);camera.position.set(0,1.30,7.1);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
- scene.add(new THREE.HemisphereLight(0xffffff,0x34302b,2.2));
+ scene.add(new THREE.HemisphereLight(0xe8f0fa,0x34302b,2.5));
  const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(3,5,5);scene.add(key);
- const rim=new THREE.DirectionalLight(0xd6b36e,1.8);rim.position.set(-4,3,-3);scene.add(rim);
- const floor=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshStandardMaterial({color:0x252525,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.55;scene.add(floor);
+ const rim=new THREE.DirectionalLight(0xb8d7f2,2.2);rim.position.set(-4,3,-3);scene.add(rim);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(3.1,96),new THREE.MeshStandardMaterial({color:0x343b45,roughness:.82,metalness:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.56;scene.add(floor);
+ const ringMat=new THREE.MeshBasicMaterial({color:0xd9e7f3,transparent:true,opacity:.72});
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.72,.018,8,100),ringMat);ring.rotation.x=Math.PI/2;ring.position.y=-1.525;scene.add(ring);
+ const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.05,.009,6,100),new THREE.MeshBasicMaterial({color:0x9eb8d0,transparent:true,opacity:.45}));ring2.rotation.x=Math.PI/2;ring2.position.y=-1.52;scene.add(ring2);
+ const panelMat=new THREE.MeshBasicMaterial({color:0x9bbbd2,transparent:true,opacity:.12,side:THREE.DoubleSide});
+ [-1.75,1.75].forEach((x,i)=>{const panel=new THREE.Mesh(new THREE.PlaneGeometry(.9,2.9),panelMat);panel.position.set(x,.05,-.72);panel.rotation.y=i?-.12:.12;scene.add(panel);const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(.9,2.9)),new THREE.LineBasicMaterial({color:0x9fc6e5,transparent:true,opacity:.6}));edge.position.copy(panel.position);edge.rotation.copy(panel.rotation);scene.add(edge)});
+ const softMat=new THREE.MeshBasicMaterial({color:0xf2f4f7});
+ [-2.55,2.55].forEach(x=>{const soft=new THREE.Mesh(new THREE.PlaneGeometry(.55,1.8),softMat);soft.position.set(x,1.05,1.1);soft.rotation.y=x<0?.24:-.24;scene.add(soft)});
  const avatar=new THREE.Group();scene.add(avatar);
- const skin=new THREE.MeshStandardMaterial({color:0xb98e72,roughness:.82});
+ const skin=new THREE.MeshStandardMaterial({color:0xc99f83,roughness:.72});
  const dark=new THREE.MeshStandardMaterial({color:0x292929,roughness:.8});
  const garmentTop=new THREE.MeshStandardMaterial({color:chosenColor,roughness:.78});
  const garmentBottom=new THREE.MeshStandardMaterial({color:0x30343a,roughness:.82});
