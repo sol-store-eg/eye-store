@@ -68,16 +68,30 @@ async function start3D(){
  const garmentShoes=new THREE.MeshStandardMaterial({color:0x111111,roughness:.7});
  function mesh(g,m,x,y,z,rx=0,ry=0,rz=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);avatar.add(o);return o}
  function capsule(x,y,z,r,len,mat,axis="y"){const g=new THREE.CapsuleGeometry(r,len,8,16);const o=mesh(g,mat,x,y,z);if(axis==="x")o.rotation.z=Math.PI/2;return o}
- // Stylized, full-body human mannequin with articulated-looking proportions.
- capsule(0,.45,0,.43,.62,skin); // torso base
- mesh(new THREE.SphereGeometry(.27,32,24),skin,0,1.12,0); // head
- capsule(0,1.40,0,.055,.13,skin); // neck
- capsule(-.52,.50,0,.115,.55,skin,"y");capsule(.52,.50,0,.115,.55,skin,"y");
- capsule(-.72,-.12,0,.085,.52,skin,"y");capsule(.72,-.12,0,.085,.52,skin,"y");
- capsule(-.22,-.82,0,.14,.62,skin,"y");capsule(.22,-.82,0,.14,.62,skin,"y");
- capsule(-.22,-1.28,.05,.105,.20,skin,"y");capsule(.22,-1.28,.05,.105,.20,skin,"y");
- // blank featureless face plate and ears
- mesh(new THREE.SphereGeometry(.045,16,12),skin,-.27,1.12,0);mesh(new THREE.SphereGeometry(.045,16,12),skin,.27,1.12,0);
+ // Full-body male fashion avatar: natural silhouette, smooth blank face and proportioned limbs.
+ function lathe(points,material,x,y,z,scaleX=1,scaleZ=1){
+  const curve=points.map(p=>new THREE.Vector2(p[0],p[1]));
+  const obj=mesh(new THREE.LatheGeometry(curve,40),material,x,y,z);obj.scale.set(scaleX,1,scaleZ);return obj;
+ }
+ // Chest, waist and hips are shaped as one continuous anatomical torso.
+ lathe([[.24,-.48],[.32,-.34],[.36,-.12],[.40,.12],[.45,.34],[.39,.48],[.25,.55],[.12,.57]],skin,0,.48,0,1,.72);
+ // Neck and a smooth oval head; no eyes, nose or mouth.
+ capsule(0,1.08,0,.075,.20,skin);
+ const head=mesh(new THREE.SphereGeometry(1,40,32),skin,0,1.34,0);head.scale.set(.225,.30,.19);
+ // Shoulder caps and upper/lower arms, gently tapered toward the wrists.
+ const shoulderL=mesh(new THREE.SphereGeometry(1,24,18),skin,-.43,.78,0);shoulderL.scale.set(.17,.18,.16);
+ const shoulderR=mesh(new THREE.SphereGeometry(1,24,18),skin,.43,.78,0);shoulderR.scale.set(.17,.18,.16);
+ capsule(-.53,.49,0,.105,.42,skin,"y");capsule(.53,.49,0,.105,.42,skin,"y");
+ capsule(-.63,.08,0,.082,.34,skin,"y");capsule(.63,.08,0,.082,.34,skin,"y");
+ const handL=mesh(new THREE.SphereGeometry(1,20,16),skin,-.63,-.20,.015);handL.scale.set(.075,.12,.055);
+ const handR=mesh(new THREE.SphereGeometry(1,20,16),skin,.63,-.20,.015);handR.scale.set(.075,.12,.055);
+ // Long, tapered legs with subtle knee transitions and simple footwear.
+ lathe([[.105,-.62],[.12,-.42],[.135,-.18],[.15,.12],[.17,.38]],skin,-.205,-.91,0,1,.82);
+ lathe([[.105,-.62],[.12,-.42],[.135,-.18],[.15,.12],[.17,.38]],skin,.205,-.91,0,1,.82);
+ const kneeL=mesh(new THREE.SphereGeometry(1,20,16),skin,-.205,-.82,.015);kneeL.scale.set(.125,.13,.115);
+ const kneeR=mesh(new THREE.SphereGeometry(1,20,16),skin,.205,-.82,.015);kneeR.scale.set(.125,.13,.115);
+ const footL=mesh(new THREE.SphereGeometry(1,20,16),skin,-.205,-1.47,.10);footL.scale.set(.13,.07,.25);
+ const footR=mesh(new THREE.SphereGeometry(1,20,16),skin,.205,-1.47,.10);footR.scale.set(.13,.07,.25);
  // clothing meshes overlay body; color can be changed instantly.
  const shirt=mesh(new THREE.CylinderGeometry(.47,.39,.72,32,1,false),garmentTop,0,.48,.015);shirt.scale.z=.72;
  const collar=mesh(new THREE.TorusGeometry(.12,.035,10,32),dark,0,.87,.01);collar.rotation.x=Math.PI/2;
