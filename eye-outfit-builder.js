@@ -16,7 +16,7 @@ function roleOf(p){return roles.find(r=>r.test(p))?.id||"top"}
 function launch(){
  if(!document.getElementById("eyeOutfitLayer")){
  const l=document.createElement("div");l.id="eyeOutfitLayer";l.dir="rtl";
- l.innerHTML='<div class="eye3-head"><h2>EYE VIRTUAL FITTING</h2><button class="eye3-btn" id="eye3Close">رجوع للمتجر</button></div><p class="eye3-sub">غرفة تجربة ثلاثية الأبعاد — اسحب المانيكان لتدويره 360 درجة، واختر القطع لتظهر عليه مباشرة.</p><div class="eye3-layout"><section class="eye3-stage"><span class="eye3-stage-label">EYE / 3D AVATAR</span><canvas id="eye3Canvas"></canvas><div class="eye3-controls"><button id="eye3Left">↶ تدوير</button><button id="eye3Reset">إعادة الوضع</button><button id="eye3Right">تدوير ↷</button></div><p class="eye3-hint">اسحب يمينًا أو يسارًا لتدوير المانيكان</p></section><section class="eye3-side"><h3>اختار الملابس للمانيكان</h3><div class="eye3-tabs" id="eye3Tabs"></div><div class="eye3-items" id="eye3Items"></div><div class="eye3-picked" id="eye3Picked"></div><div class="eye3-total" id="eye3Total">الإجمالي: 0 ج.م</div><button class="eye3-btn" id="eye3Add">أضف الطقم للسلة</button><p class="eye3-note">المانيكان واقعي وثلاثي الأبعاد وقابل للدوران. يمكنك تجميع المنتجات المختارة في طقم؛ عرض كل قطعة على الجسم بدقة يحتاج ملف 3D خاصًا بها.</p></section><nav class="eye3-departments" id="eye3Departments" aria-label="كل أقسام المتجر"></nav></div>';
+ l.innerHTML='<div class="eye3-head"><h2>EYE VIRTUAL FITTING</h2><button class="eye3-btn" id="eye3Close">رجوع للمتجر</button></div><p class="eye3-sub">غرفة تجربة ثلاثية الأبعاد — اسحب المانيكان لتدويره 360 درجة، واختر القطع لتظهر عليه مباشرة.</p><div class="eye3-layout"><section class="eye3-stage"><span class="eye3-stage-label">EYE / 3D AVATAR</span><canvas id="eye3Canvas"></canvas><div class="eye3-controls"><button id="eye3Left">↶ تدوير</button><button id="eye3Reset">إعادة الوضع</button><button id="eye3Right">تدوير ↷</button></div><p class="eye3-hint">اسحب يمينًا أو يسارًا لتدوير المانيكان</p></section><section class="eye3-side"><h3>اختار الملابس للمانيكان</h3><div class="eye3-tabs" id="eye3Tabs"></div><div class="eye3-items" id="eye3Items"></div><div class="eye3-colors" id="eye3Colors" aria-label="ألوان الواجهة"></div><div class="eye3-picked" id="eye3Picked"></div><div class="eye3-total" id="eye3Total">الإجمالي: 0 ج.م</div><button class="eye3-btn" id="eye3Add">أضف الطقم للسلة</button><p class="eye3-note">المانيكان واقعي وثلاثي الأبعاد وقابل للدوران. يمكنك تجميع المنتجات المختارة في طقم؛ عرض كل قطعة على الجسم بدقة يحتاج ملف 3D خاصًا بها.</p></section><nav class="eye3-departments" id="eye3Departments" aria-label="كل أقسام المتجر"></nav></div>';
  document.body.appendChild(l);
  document.getElementById("eye3Close").onclick=close;
  document.getElementById("eye3Add").onclick=addSet;
@@ -36,8 +36,11 @@ function render(){
  const list=products().filter(p=>activeDepartment==="الكل"?roleOf(p)===activeRole:inDepartment(p));
  document.getElementById("eye3Items").innerHTML=list.length?list.map(p=>{const img=(Array.isArray(p.gallery_urls)&&p.gallery_urls[0])||p.image_url||"";return '<article class="eye3-item"><img src="'+safe(img)+'" alt="'+safe(p.name)+'" loading="lazy"><div><b>'+safe(p.name)+'</b><small>'+money(p.price)+'</small><button data-pick="'+safe(p.id)+'">أضف للطقم</button></div></article>'}).join(""):'<p class="eye3-note">لا توجد منتجات مطابقة لهذا القسم حاليًا. راجع أسماء المنتجات وتصنيفاتها في لوحة الإدارة.</p>';
  document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{const p=products().find(x=>String(x.id)===b.dataset.pick);if(!p)return;const slot=roleOf(p);selected[slot]=p;activeRole=slot;if(sceneApi)sceneApi.apply(slot,chosenColor);renderPicked()});
- document.getElementById("eye3Colors").innerHTML=colors.map(c=>'<button class="eye3-color" style="background:'+c+'" data-color="'+c+'" aria-label="اختيار اللون" aria-pressed="'+(c===chosenColor)+'"></button>').join("");
- document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{chosenColor=b.dataset.color;if(sceneApi)sceneApi.apply("top",chosenColor);document.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.color===chosenColor)))});
+ const colorBox=document.getElementById("eye3Colors");
+ if(colorBox){
+  colorBox.innerHTML=colors.map(c=>'<button type="button" class="eye3-color" style="background:'+c+'" data-color="'+c+'" aria-label="اختيار اللون" aria-pressed="'+(c===chosenColor)+'"></button>').join("");
+  colorBox.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{chosenColor=b.dataset.color;colorBox.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.color===chosenColor)))});
+ }
  renderPicked();
 }
 function renderPicked(){
@@ -60,7 +63,8 @@ async function start3D(){
   const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js");
   if(!document.getElementById("eyeOutfitLayer")?.classList.contains("open")){status.remove();canvas.dataset.loading="";return;}
   const scene=new THREE.Scene();
-  scene.background=new THREE.Color("#252b34");
+  scene.background=new THREE.Color("#171717");
+  scene.fog=new THREE.Fog("#171717",7,15);
   const camera=new THREE.PerspectiveCamera(32,1,.1,100);
   camera.position.set(0,.18,4.55);
   camera.lookAt(0,.05,0);
@@ -68,15 +72,36 @@ async function start3D(){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.05;
-  scene.add(new THREE.HemisphereLight(0xf0eee8,0x34302b,2.1));
-  const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(3,5,4);scene.add(key);
-  const fill=new THREE.DirectionalLight(0xe1e9f3,1.25);fill.position.set(-4,2,3);scene.add(fill);
-  const rim=new THREE.DirectionalLight(0xc5d9f2,2.4);rim.position.set(-3,4,-4);scene.add(rim);
-  const floor=new THREE.Mesh(new THREE.CircleGeometry(2.5,80),new THREE.MeshStandardMaterial({color:0x353b43,roughness:.9,metalness:.08}));
-  floor.rotation.x=-Math.PI/2;floor.position.y=-1.34;scene.add(floor);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.18,.012,8,96),new THREE.MeshBasicMaterial({color:0xc9a765,transparent:true,opacity:.55}));
-  ring.rotation.x=Math.PI/2;ring.position.y=-1.325;scene.add(ring);
+  renderer.toneMappingExposure=1.12;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+  // Minimal photographic studio: continuous floor, dark rear wall and ceiling.
+  // No decorative rings, grids or floating graphics.
+  const floorMat=new THREE.MeshStandardMaterial({color:0x55524d,roughness:.92,metalness:.02});
+  const wallMat=new THREE.MeshStandardMaterial({color:0x202020,roughness:1});
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,14),floorMat);
+  floor.rotation.x=-Math.PI/2;floor.position.y=-1.34;floor.receiveShadow=true;scene.add(floor);
+  const backWall=new THREE.Mesh(new THREE.PlaneGeometry(14,5.5),wallMat);
+  backWall.position.set(0,1.4,-3.6);backWall.receiveShadow=true;scene.add(backWall);
+  const leftWall=new THREE.Mesh(new THREE.PlaneGeometry(7.2,5.5),wallMat);
+  leftWall.rotation.y=Math.PI/2;leftWall.position.set(-7,1.4,0);scene.add(leftWall);
+  const rightWall=new THREE.Mesh(new THREE.PlaneGeometry(7.2,5.5),wallMat);
+  rightWall.rotation.y=-Math.PI/2;rightWall.position.set(7,1.4,0);scene.add(rightWall);
+  const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(14,7.2),new THREE.MeshStandardMaterial({color:0x111111,roughness:1}));
+  ceiling.rotation.x=Math.PI/2;ceiling.position.set(0,4.15,0);scene.add(ceiling);
+  scene.add(new THREE.HemisphereLight(0xe9e4da,0x292622,1.05));
+  const makeSpot=(x,z,power,angle)=>{
+   const light=new THREE.SpotLight(0xfff1d8,power,11,angle,.48,1.35);
+   light.position.set(x,3.95,z);light.target.position.set(0,-.1,-.1);
+   light.castShadow=true;light.shadow.mapSize.set(1024,1024);
+   scene.add(light);scene.add(light.target);
+   const housing=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.08,24),new THREE.MeshStandardMaterial({color:0x080808,roughness:.65}));
+   housing.position.set(x,4.08,z);scene.add(housing);
+  };
+  makeSpot(-1.7,-.4,105,Math.PI/5);
+  makeSpot(1.7,-.4,125,Math.PI/5);
+  const soft=new THREE.DirectionalLight(0xffffff,1.05);soft.position.set(-3,2.5,4);scene.add(soft);
   avatar=new THREE.Group();scene.add(avatar);
   const modelUrl="https://cdn.mint.gg/owned-artifacts/2382e53bcb9a9c7032727b16f69a025afb4e76580c04ee461fe0e4849d30aa7a";
   const gltf=await new GLTFLoader().loadAsync(modelUrl);
@@ -104,7 +129,7 @@ async function start3D(){
   right.onclick=()=>{rotation+=.55;avatar.rotation.y=rotation};
   reset.onclick=()=>{rotation=0;avatar.rotation.y=0;camera.position.z=4.55};
   canvas.dataset.ready="1";canvas.dataset.loading="";
-  status.textContent="مانيكان رجالي واقعي — اسحب للتدوير، واستخدم التكبير بالتمرير.";
+  status.textContent="استوديو EYE ثلاثي الأبعاد — اسحب المانيكان للتدوير، واستخدم التكبير.";
   // Do not claim garment-level fit simulation until individual 3D garment assets are connected.
  }catch(err){
   console.error("EYE realistic 3D avatar failed",err);
